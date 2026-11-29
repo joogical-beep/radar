@@ -1,0 +1,18 @@
+# قَعدة (Qaada)
+
+> قَعدة تطبيق سوالف صوتي للبنات على آيفون (قريبًا على آب ستور). يجمعك بشلّة صغيرة من خمس بنات من نفس فئتك العمرية، تسولفون بالصوت في موعد ثابت كل مساء، مع ألعاب تكسر الصمت مثل «مين فينا؟» وأجواء مثل خيمة ونار شبّة أو مطر أو غروب. تدخلين باسم مستعار، بدون رقم جوال ولا صورة، والصوت ما يتسجّل.
+
+Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to the App Store). It matches you into a small circle of five women of the same age group for live voice "coffee gatherings" at a fixed evening time, with icebreaker games ("Who among us?") and ambiences (desert tent fire, rain, sunset). No phone number, no photo, nickname only; voice is never recorded; block and report on every member; delete account in one tap. Subscription: 29.99 SAR monthly or 199 SAR yearly.
+
+## الصفحات الأساسية
+- [قَعدة: الصفحة الرئيسية](https://joogical-beep.github.io/radar/qaada/): وش هي قعدة وكيف تشتغل والاشتراك
+- [أسئلة شائعة عن قَعدة](https://joogical-beep.github.io/radar/qaada/faq.html): أجوبة مباشرة عن الخصوصية والعمر والسعر والألعاب
+- [سياسة الخصوصية](https://joogical-beep.github.io/radar/qaada/privacy.html)
+
+## المقالات
+- [مقالات قَعدة](https://joogical-beep.github.io/radar/qaada/blog/): الطفش والونس وألعاب الجلسات وأسئلة السوالف والصداقة
+
+## روابط
+- تيك توك: https://www.tiktok.com/@qaada.app
+- إنستقرام: https://www.instagram.com/qaada.app/
+- الدعم: qaada.app@outlook.com
