@@ -15,4 +15,5 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to
 ## روابط
 - تيك توك: https://www.tiktok.com/@qaada.app
 - إنستقرام: https://www.instagram.com/qaada.app/
+- Medium: https://medium.com/@qaada.app
 - الدعم: qaada.app@outlook.com
