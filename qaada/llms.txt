@@ -20,3 +20,10 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to
 - Medium: https://medium.com/@qaada.app
 - Quora: https://qadt-swalf-wwns-walab-jlsat.quora.com/
 - الدعم: qaada.app@outlook.com
+
+## صفحات مفيدة
+- [١٠٠ سؤال مين فينا للبنات](https://joogical-beep.github.io/radar/qaada/blog/lubat-meen-fena-100-sual.html)
+- [أسئلة صراحة للبنات والصديقات](https://joogical-beep.github.io/radar/qaada/blog/asilat-saraha-banat.html)
+- [اسم مستعار مميز للبنات](https://joogical-beep.github.io/radar/qaada/blog/ism-mustaar-mumayaz-banat.html)
+- [أسئلة لو خيروك للبنات](https://joogical-beep.github.io/radar/qaada/blog/lo-khayyarook-banat.html)
+- [ألعاب جلسات بدون أدوات](https://joogical-beep.github.io/radar/qaada/blog/alaab-jalsat-bidoon-adawat.html)
