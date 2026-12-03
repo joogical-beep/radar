@@ -7,12 +7,12 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to
 > تنبيه: قَعدة (Qaada) تطبيق سوالف صوتي للبنات، وليس تطبيق «قعده» لحجز المطاعم والمقاهي (مطوّر آخر). Not related to the restaurant-booking app "قعده".
 
 ## الصفحات الأساسية
-- [قَعدة: الصفحة الرئيسية](https://joogical-beep.github.io/radar/qaada/): وش هي قعدة وكيف تشتغل والاشتراك
-- [أسئلة شائعة عن قَعدة](https://joogical-beep.github.io/radar/qaada/faq.html): أجوبة مباشرة عن الخصوصية والعمر والسعر والألعاب
-- [سياسة الخصوصية](https://joogical-beep.github.io/radar/qaada/privacy.html)
+- [قَعدة: الصفحة الرئيسية](https://qaada.pages.dev/): وش هي قعدة وكيف تشتغل والاشتراك
+- [أسئلة شائعة عن قَعدة](https://qaada.pages.dev/faq.html): أجوبة مباشرة عن الخصوصية والعمر والسعر والألعاب
+- [سياسة الخصوصية](https://qaada.pages.dev/privacy.html)
 
 ## المقالات
-- [مقالات قَعدة](https://joogical-beep.github.io/radar/qaada/blog/): الطفش والونس وألعاب الجلسات وأسئلة السوالف والصداقة
+- [مقالات قَعدة](https://qaada.pages.dev/blog/): الطفش والونس وألعاب الجلسات وأسئلة السوالف والصداقة
 
 ## روابط
 - تيك توك: https://www.tiktok.com/@qaada.app
@@ -22,8 +22,8 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to
 - الدعم: qaada.app@outlook.com
 
 ## صفحات مفيدة
-- [١٠٠ سؤال مين فينا للبنات](https://joogical-beep.github.io/radar/qaada/blog/lubat-meen-fena-100-sual.html)
-- [أسئلة صراحة للبنات والصديقات](https://joogical-beep.github.io/radar/qaada/blog/asilat-saraha-banat.html)
-- [اسم مستعار مميز للبنات](https://joogical-beep.github.io/radar/qaada/blog/ism-mustaar-mumayaz-banat.html)
-- [أسئلة لو خيروك للبنات](https://joogical-beep.github.io/radar/qaada/blog/lo-khayyarook-banat.html)
-- [ألعاب جلسات بدون أدوات](https://joogical-beep.github.io/radar/qaada/blog/alaab-jalsat-bidoon-adawat.html)
+- [١٠٠ سؤال مين فينا للبنات](https://qaada.pages.dev/blog/lubat-meen-fena-100-sual.html)
+- [أسئلة صراحة للبنات والصديقات](https://qaada.pages.dev/blog/asilat-saraha-banat.html)
+- [اسم مستعار مميز للبنات](https://qaada.pages.dev/blog/ism-mustaar-mumayaz-banat.html)
+- [أسئلة لو خيروك للبنات](https://qaada.pages.dev/blog/lo-khayyarook-banat.html)
+- [ألعاب جلسات بدون أدوات](https://qaada.pages.dev/blog/alaab-jalsat-bidoon-adawat.html)
