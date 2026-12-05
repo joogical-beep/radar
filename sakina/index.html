@@ -184,6 +184,39 @@ button{font-family:var(--body);cursor:pointer}
   .stats{grid-template-columns:repeat(2,1fr)}
   .setup .two{grid-template-columns:1fr}
 }
+
+/* ---------- شاشة العرض على الجوال (عمودي) ---------- */
+@media (max-aspect-ratio:4/5){
+  .proj{padding:14px 16px;height:100svh}
+  .proj .top .brand{font-size:1.2rem}
+  .joinpill{font-size:.9rem;padding:.3em .9em}.joinpill b{font-size:1.3rem}
+  .scene .eyebrow{font-size:1rem}
+  .scene h1{font-size:2rem!important;margin-bottom:12px}
+  .scene .lead{font-size:1.1rem;max-width:100%}
+  .bottom{font-size:.85rem}.dots{gap:5px}.dots i{width:8px;height:8px}
+  .navbtns button{font-size:.95rem;padding:.4em 1em;margin-inline-start:6px}.clock{font-size:1rem}
+  .welcome-grid{grid-template-columns:1fr;text-align:center;gap:18px;max-width:100%}
+  .welcome-grid h1{font-size:2.2rem!important}
+  .bigcode{font-size:3.4rem;text-align:center}
+  .qrwrap{padding:12px;border-radius:18px}.qrwrap img,.qrwrap canvas{width:50vw!important;height:50vw!important}
+  .rules{font-size:1.1rem;margin-top:10px}.rules li::before{font-size:.8rem;margin-inline-end:8px}
+  .joined{font-size:1rem}
+  .cycle{width:84vw;height:84vw;margin:24px auto 0}
+  .cycle .node{width:30vw;font-size:1rem;margin:-1.7em 0 0 -15vw;padding:8px 4px;border-radius:14px}
+  .cycle .node em{font-size:.75rem}
+  .orb{width:48vw;height:48vw}.orb-label{font-size:2.4rem}.orb-count{font-size:1.1rem}
+  .tabs-mini{gap:8px;margin-bottom:20px}.tabs-mini button{font-size:1rem;padding:.4em 1.1em}
+  .pmr{flex-wrap:wrap;gap:8px}.pmr div{font-size:1.1rem;min-width:26vw;padding:12px 10px;border-radius:16px}.pmr div small{font-size:.8rem}
+  .steps{grid-template-columns:1fr 1fr;gap:10px;max-width:100%}
+  .steps div{font-size:1.05rem;padding:14px 12px;border-radius:16px}.steps div b{font-size:1.6rem}
+  .motto{font-size:2.6rem}
+  .vs{grid-template-columns:1fr;gap:10px;max-width:100%}
+  .vs div{font-size:1.15rem;padding:16px;border-radius:18px}.vs small{font-size:.8rem}
+  .vs .arrow{font-size:1.8rem;padding:0;transform:rotate(-90deg)}
+  .senses{gap:6px;max-width:100%}.senses div{padding:14px 2px;border-radius:14px}
+  .senses b{font-size:2.2rem}.senses span{font-size:.8rem}
+  .dial{width:52vw;height:52vw}.dial::after{font-size:1.5rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
