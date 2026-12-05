@@ -540,13 +540,14 @@ function projector(code, key){
 
 /* ============ لوحة المعلمة ============ */
 function dashboard(code, key){
-  let stage = 0, data = [], filter = 'all', timer = null, confirmDel = false;
+  let stage = 0, data = [], filter = 'all', timer = null, confirmDel = false, lastSnap = 0, isTest = false;
   async function setStage(s){ s=Math.max(0,Math.min(STAGES.length-1,s)); stage=s; draw(); try{ await rpc('sakina_set_stage',{p_code:code,p_key:key,p_stage:s}); }catch(e){} }
   async function poll(){
     try{ const s = await rpc('sakina_get_stage',{p_code:code}); const a = await rpc('sakina_answers_for',{p_code:code,p_key:key});
       if(a===null){ app.innerHTML = `<div class="setup"><h1>الجلسة غير موجودة</h1><p class="muted">ممكن انحذفت أو الرابط ناقص.</p></div>`; return; }
       const changed = s!==stage || JSON.stringify(a)!==JSON.stringify(data); stage = s??stage; data = a; if(changed) draw();
     }catch(e){}
+    if(data.length && Date.now()-lastSnap>20000){ lastSnap=Date.now(); rpc('sakina_snapshot',{p_code:code,p_key:key}).catch(()=>{}); }
     clearTimeout(timer); timer = setTimeout(poll, 4000);
   }
   function students(){
@@ -573,14 +574,16 @@ function dashboard(code, key){
       <div class="cards">${shown.map(s=>`<div class="scard ${s.risk?'flag':''}"><h4>${esc(s.nick)} <span>${s.risk?'<span class="tag">تحتاج متابعة اليوم</span>':''} ${s.talk?'<span class="tag talk">تبي تتكلم معك</span>':''}</span></h4>
         <div class="moods">${['mood_before','mood_breath','mood_after'].filter(k=>s.a[k]!==undefined).map(k=>`<span>${LABELS[k]}: ${ar(s.a[k])}</span>`).join('')}${s.a.belief_before!==undefined?`<span>تصديق الفكرة: ${ar(s.a.belief_before)}٪ ← ${ar(s.a.belief_after??'–')}٪</span>`:''}</div>
         <dl>${order.filter(k=>!k.startsWith('mood')&&!k.startsWith('belief')&&s.a[k]).map(k=>`<div><dt>${LABELS[k]||k}</dt><dd>${hl(String(s.a[k]).split('|').join('، '))}</dd></div>`).join('')}</dl></div>`).join('') || '<p class="muted">ما فيه إجابات للحين.</p>'}</div>
+      <div class="danger" style="border-color:var(--line)"><h3 style="margin-bottom:6px">أرقام هذه الجلسة</h3><p class="muted" style="margin-bottom:12px">تنحفظ أرقامها بدون أي كتابات في صفحة أثر المبادرة تلقائيًا.</p><button class="btn ghost" id="tst">${isTest?'جلسة تجريبية: لا تُحتسب ✓':'هذه جلسة تجريبية؟ لا تحتسبيها'}</button></div>
       <div class="danger"><h3 style="margin-bottom:6px">بعد ما تخلصين</h3><p class="muted" style="margin-bottom:12px">احذفي الجلسة وكل الإجابات نهائيًا حفاظًا على خصوصية الطالبات. صوّري أو انسخي اللي تحتاجينه قبل.</p>
         <button class="btn" id="del">${confirmDel?'متأكدة؟ اضغطي مرة ثانية للحذف':'احذفي الجلسة'}</button></div>
     </div>`;
     window.scrollTo(0,openY);
     $('#pv').onclick=()=>setStage(stage-1); $('#nx').onclick=()=>setStage(stage+1);
     app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f; draw();});
+    $('#tst').onclick = async ()=>{ isTest=!isTest; draw(); try{ await rpc('sakina_snapshot',{p_code:code,p_key:key}); await rpc('sakina_exclude',{p_code:code,p_key:key,p_ex:isTest}); }catch(e){} };
     $('#del').onclick = async ()=>{ if(!confirmDel){ confirmDel=true; draw(); setTimeout(()=>{confirmDel=false; draw();},5000); return; }
-      try{ await rpc('sakina_delete_room',{p_code:code,p_key:key}); store.set('room',''); clearTimeout(timer);
+      try{ await rpc('sakina_snapshot',{p_code:code,p_key:key}).catch(()=>{}); await rpc('sakina_delete_room',{p_code:code,p_key:key}); store.set('room',''); clearTimeout(timer);
         app.innerHTML = `<div class="setup"><div class="brand"><span class="moon"></span>سَكينة</div><h1>انحذفت الجلسة 🤍</h1><p class="muted">كل الإجابات انمسحت نهائيًا.</p></div>`; }catch(e){} };
   }
   draw(); poll();
