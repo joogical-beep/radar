@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سَكينة</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --night:#0d1024; --night2:#151a36; --ink:#1d2347; --line:rgba(255,236,210,.12);
+  --glow:#f2b66d; --glow2:#e8875a; --moon:#f6ecd9; --mist:#a9b0d6; --sage:#8fc4b0; --rose:#e48c96; --alert:#ff6b6b;
+  --head:'Reem Kufi',serif; --body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--night);color:var(--moon);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60vmax 45vmax at 85% -10%,rgba(242,182,109,.16),transparent 60%),
+             radial-gradient(50vmax 40vmax at 0% 110%,rgba(143,196,176,.10),transparent 60%),
+             radial-gradient(40vmax 30vmax at 30% 40%,rgba(120,110,200,.08),transparent 70%)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 40% 70%,#fff5,transparent),radial-gradient(1px 1px at 88% 64%,#fff7,transparent),
+  radial-gradient(1px 1px at 22% 86%,#fff5,transparent),radial-gradient(1.2px 1.2px at 58% 34%,#fff6,transparent)}
+main,.wrap{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.3}
+button{font-family:var(--body);cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- shared ---------- */
+.btn{border:0;border-radius:999px;padding:.85em 1.6em;font-size:1.05rem;font-weight:600;background:linear-gradient(135deg,var(--glow),var(--glow2));color:#2a1606;box-shadow:0 8px 30px -10px rgba(242,182,109,.6)}
+.btn.ghost{background:transparent;color:var(--moon);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4}
+.field{display:block;width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;color:var(--moon);font:inherit;font-size:1.05rem;padding:.9em 1em;outline:none;resize:vertical}
+.field:focus{border-color:var(--glow);background:rgba(242,182,109,.06)}
+.muted{color:var(--mist)}
+
+/* ---------- student ---------- */
+.phone{max-width:520px;margin:0 auto;padding:22px 16px 120px;min-height:100%}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:1.3rem;color:var(--glow)}
+.brand .moon{width:26px;height:26px;border-radius:50%;box-shadow:inset -7px -2px 0 0 var(--glow)}
+.join h1{font-size:2.2rem;margin:40px 0 6px}
+.join p{color:var(--mist);margin-bottom:26px}
+.codebox{letter-spacing:.5em;text-align:center;font-size:2rem;direction:ltr;font-family:var(--head)}
+.join .field{margin-bottom:14px}
+.promise{margin-top:26px;padding:16px 18px;border-radius:20px;border:1px dashed var(--line);color:var(--mist);font-size:.95rem}
+.stagehead{margin:26px 0 18px}
+.stagehead .k{color:var(--glow);font-size:.9rem;letter-spacing:.05em}
+.stagehead h2{font-size:1.7rem}
+.q{margin:20px 0}
+.q label.t{display:block;font-weight:500;margin-bottom:10px;font-size:1.08rem}
+.q .hint{font-size:.88rem;color:var(--mist);margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--moon);border-radius:999px;padding:.55em 1.05em;font-size:1rem}
+.chip.on{background:rgba(242,182,109,.18);border-color:var(--glow);color:#ffe2bb}
+.scale{display:flex;align-items:center;gap:12px}
+.scale input{flex:1;accent-color:var(--glow);height:34px}
+.scale output{min-width:3.2em;text-align:center;font-family:var(--head);font-size:1.6rem;color:var(--glow)}
+.scale-ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mist);margin-top:2px}
+.saved{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);border:1px solid var(--line);padding:.5em 1.2em;border-radius:999px;font-size:.9rem;transition:.35s;z-index:9}
+.saved.show{transform:translateX(-50%) translateY(0)}
+.waiting{text-align:center;padding:60px 10px;color:var(--mist)}
+.waiting .orb-s{width:90px;height:90px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2bb,var(--glow) 45%,var(--glow2) 80%);animation:breathe 10s ease-in-out infinite;box-shadow:0 0 60px rgba(242,182,109,.5)}
+.card-sos{margin-top:18px;border-radius:26px;padding:22px;background:linear-gradient(160deg,#20284f,#141936);border:1px solid rgba(242,182,109,.35);position:relative;overflow:hidden}
+.card-sos::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;left:-60px;top:-60px;background:radial-gradient(circle,rgba(242,182,109,.25),transparent 70%)}
+.card-sos h3{color:var(--glow);font-size:1.3rem;margin-bottom:12px}
+.card-sos .row{padding:10px 0;border-top:1px solid var(--line)}
+.card-sos .row b{display:block;font-size:.82rem;color:var(--mist);font-weight:500}
+.card-sos .kind{font-family:var(--head);font-size:1.35rem;color:#ffe2bb}
+.fivefour{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:.78rem;color:var(--mist)}
+.fivefour span{display:block;font-family:var(--head);font-size:1.4rem;color:var(--moon)}
+
+/* ---------- projector ---------- */
+.proj{height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3.2vw}
+.proj .top{display:flex;justify-content:space-between;align-items:center}
+.proj .top .brand{font-size:2.2vw}
+.joinpill{display:flex;align-items:center;gap:1vw;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.6vh 1.4vw;font-size:1.5vw}
+.joinpill b{font-family:var(--head);font-size:2.4vw;letter-spacing:.25em;color:var(--glow);direction:ltr}
+.stage{display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.scene{width:100%;animation:rise .9s ease both}
+.scene .eyebrow{color:var(--glow);font-size:1.7vw;letter-spacing:.08em;margin-bottom:1.5vh}
+.scene h1{font-size:5.4vw;margin-bottom:2.5vh}
+.scene .lead{font-size:2.3vw;color:var(--mist);max-width:62vw;margin:0 auto}
+.bottom{display:flex;justify-content:space-between;align-items:center;font-size:1.25vw;color:var(--mist)}
+.dots{display:flex;gap:.6vw}
+.dots i{width:.9vw;height:.9vw;border-radius:50%;background:rgba(255,255,255,.15)}
+.dots i.on{background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.navbtns button{background:none;border:1px solid var(--line);color:var(--mist);border-radius:999px;padding:.4vh 1.2vw;font-size:1.2vw;margin-inline-start:.6vw}
+.clock{font-family:var(--head);color:var(--moon);font-size:1.5vw}
+
+.welcome-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center;text-align:right;max-width:84vw;margin:0 auto}
+.qrwrap{background:var(--moon);padding:1.6vw;border-radius:2vw;justify-self:center;box-shadow:0 0 80px rgba(242,182,109,.25)}
+.qrwrap img,.qrwrap canvas{width:20vw!important;height:20vw!important;display:block}
+.bigcode{font-family:var(--head);font-size:7vw;letter-spacing:.2em;color:var(--glow);direction:ltr;text-align:right;line-height:1.1}
+.rules{list-style:none;margin-top:3vh;font-size:1.9vw;color:var(--mist)}
+.rules li{padding:.6vh 0}
+.rules li::before{content:"✦";color:var(--glow);margin-inline-end:.8vw;font-size:1.2vw}
+.joined{margin-top:2vh;font-size:1.6vw;color:var(--sage)}
+
+.cycle{width:46vh;height:46vh;margin:5vh auto 0;position:relative}
+.cycle svg{width:100%;height:100%}
+.cycle .node{position:absolute;width:15vw;text-align:center;font-size:1.6vw;margin:-5vh 0 0 -7.5vw;background:var(--night2);border:1px solid var(--line);border-radius:1.4vw;padding:1vh .6vw;opacity:0;animation:fadein .7s ease forwards}
+.cycle .node em{display:block;font-style:normal;font-size:1.2vw;color:var(--mist)}
+
+.orb-wrap{display:flex;flex-direction:column;align-items:center;gap:3vh}
+.orb{width:30vh;height:30vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1d6,var(--glow) 40%,var(--glow2) 75%,#7a3d2a);box-shadow:0 0 12vh rgba(242,182,109,.45);transform:scale(.6)}
+.orb.run{animation:breath46 10s ease-in-out infinite}
+.orb-label{font-family:var(--head);font-size:4.4vw;min-height:1.3em}
+.orb-count{font-size:2vw;color:var(--mist)}
+.pmr{display:flex;gap:2vw;justify-content:center;margin-top:2vh}
+.pmr div{border:1px solid var(--line);border-radius:2vw;padding:2vh 2.4vw;font-size:1.9vw;min-width:14vw;transition:.4s}
+.pmr div.on{border-color:var(--glow);background:rgba(242,182,109,.12);color:#ffe2bb}
+.pmr div small{display:block;font-size:1.3vw;color:var(--mist)}
+.tabs-mini{display:flex;gap:1vw;justify-content:center;margin-bottom:3vh}
+.tabs-mini button{background:none;border:1px solid var(--line);color:var(--mist);border-radius:999px;padding:.6vh 1.6vw;font-size:1.4vw}
+.tabs-mini button.on{border-color:var(--glow);color:var(--glow)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;max-width:80vw;margin:3vh auto 0;text-align:right}
+.steps div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:1.6vw;padding:2.2vh 1.6vw;font-size:1.7vw;opacity:0;animation:pop .6s ease forwards}
+.steps div b{display:block;color:var(--glow);font-family:var(--head);font-size:2.6vw;line-height:1}
+.motto{font-family:var(--head);font-size:6.6vw;color:#ffe2bb;text-shadow:0 0 6vh rgba(242,182,109,.45)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:2vw;align-items:center;max-width:76vw;margin:4vh auto 0}
+.vs div{border-radius:2vw;padding:3vh 2vw;font-size:2vw}
+.vs .harsh{background:rgba(228,140,150,.08);border:1px solid rgba(228,140,150,.35);color:#f2c2c8}
+.vs .soft{background:rgba(143,196,176,.08);border:1px solid rgba(143,196,176,.4);color:#cfe9df}
+.vs small{display:block;font-size:1.3vw;color:var(--mist);margin-bottom:1vh}
+.vs .arrow{font-size:3vw;color:var(--glow)}
+.senses{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw;max-width:82vw;margin:4vh auto 0}
+.senses div{border:1px solid var(--line);border-radius:2vw;padding:3vh 1vw;opacity:0;animation:pop .6s ease forwards}
+.senses b{display:block;font-family:var(--head);font-size:6vw;color:var(--glow);line-height:1}
+.senses span{font-size:1.7vw}
+.dial{width:34vh;height:34vh;margin:3vh auto;border-radius:50%;border:2px solid var(--line);position:relative;background:conic-gradient(rgba(242,182,109,.55) 0 25%,transparent 25%)}
+.dial::after{content:"١٥ دقيقة";position:absolute;inset:18%;border-radius:50%;background:var(--night);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:3.2vw;color:var(--glow)}
+
+@keyframes fadein{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(3vh)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(2vh) scale(.97)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:scale(.75)}40%{transform:scale(1)}}
+@keyframes breath46{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
+@keyframes cyclespin{to{stroke-dashoffset:-60}}
+
+/* ---------- teacher setup / dashboard ---------- */
+.setup{max-width:760px;margin:0 auto;padding:40px 16px}
+.setup h1{font-size:2.6rem;margin:30px 0 8px}
+.setup .panel{margin-top:26px;padding:24px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.setup .two{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.setup .qrsmall{background:var(--moon);padding:10px;border-radius:16px}
+.setup .qrsmall img,.setup .qrsmall canvas{width:150px!important;height:150px!important;display:block}
+.warn{color:#ffd3a1;font-size:.95rem}
+.dash{max-width:1200px;margin:0 auto;padding:18px 16px 80px}
+.dash-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:linear-gradient(var(--night) 70%,transparent);padding:10px 0 18px}
+.ctrl{display:flex;gap:8px;align-items:center}
+.ctrl button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--moon);border-radius:14px;padding:.5em 1em;font-size:1rem}
+.ctrl .now{font-family:var(--head);color:var(--glow);font-size:1.1rem;padding:0 6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-family:var(--head);font-size:1.8rem;color:var(--glow)}
+.stat span{font-size:.85rem;color:var(--mist)}
+.script{background:linear-gradient(160deg,#20284f,#161b3a);border:1px solid rgba(242,182,109,.3);border-radius:22px;padding:18px 20px;margin-bottom:18px}
+.script h3{color:var(--glow);font-size:1.15rem;margin-bottom:8px}
+.script p{margin-bottom:8px}
+.script .short{font-size:.92rem;color:#ffd3a1;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scard{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:16px}
+.scard.flag{border-color:var(--alert);background:rgba(255,107,107,.07)}
+.scard h4{font-family:var(--head);font-size:1.25rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.scard .tag{font-family:var(--body);font-size:.75rem;background:var(--alert);color:#fff;border-radius:999px;padding:.15em .7em}
+.scard .tag.talk{background:var(--glow);color:#2a1606}
+.scard dl div{padding:7px 0;border-top:1px solid var(--line)}
+.scard dt{font-size:.78rem;color:var(--mist)}
+.scard dd{white-space:pre-wrap;word-break:break-word}
+.scard mark{background:rgba(255,107,107,.3);color:#fff;border-radius:4px;padding:0 3px}
+.moods{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.moods span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.1em .7em;color:var(--mist)}
+.danger{margin-top:40px;padding:18px;border:1px solid rgba(255,107,107,.35);border-radius:20px}
+.danger .btn{background:var(--alert);color:#fff;box-shadow:none}
+.err{color:#ffb3b3;margin-top:10px}
+
+@media (max-width:700px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .setup .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main id="app"></main>
+<div class="saved" id="saved">حُفظت ✓</div>
+
+<script>
+/* ============ إعدادات الاتصال ============ */
+const SB_URL = 'https://zbsjtpqvqeuertuejdqy.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpic2p0cHF2cWV1ZXJ0dWVqZHF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxODE1MzcsImV4cCI6MjEwNzc1NzUzN30.VLYnGMr8QcSZ1iXT0o7AJDsfnnq-KQU1uIa0ZuY3Hq0';
+async function rpc(fn, body){
+  const r = await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok) throw new Error('net '+r.status);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const store = {
+  get(k){try{return localStorage.getItem('sakina_'+k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem('sakina_'+k,v)}catch(e){}}
+};
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const BASE = location.origin + location.pathname;
+function qr(el,text,size){ try{ new QRCode(el,{text,width:size,height:size,colorDark:'#0d1024',colorLight:'#f6ecd9'}); }catch(e){ el.innerHTML='<div style="color:#0d1024;padding:10px;font-size:14px;word-break:break-all;max-width:220px">'+text+'</div>'; } }
+
+/* ============ المحتوى: المراحل ============ */
+const STAGES = [
+ {id:'welcome', min:3, name:'مساحتك الآمنة',
+  say:['أهلًا فيكن… اليوم مو حصة، اليوم مساحة لكن. ما فيه درجات، ولا صح وغلط، ولا أحد بيسألك ليش.',
+       'ادخلن من جوالاتكن بالكود اللي على الشاشة، واكتبن أي اسم مستعار تحبينه. أنا بس اللي أقرأ اللي تكتبنه، ولا وحدة تشوف كتابة الثانية.',
+       'أول سؤال بسيط: كم توترك الحين من ٠ لـ ١٠؟ بدون تفكير، أول رقم يجي في بالك.'],
+  short:'اكتفي بالدخول وسؤال التوتر، وابدئي مباشرة.',
+  fields:[{k:'mood_before',type:'scale',min:0,max:10,t:'كم توترك الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
+ {id:'alarm', min:7, name:'جهاز الإنذار',
+  say:['تخيلن جهاز إنذار حريق يصفّر كل ما أحد ولّع شمعة. الجهاز مو خربان… بس حساس زيادة. هذا بالضبط القلق.',
+       'القلق مو ضعف ولا دلع. هو جسمك يحاول يحميك، بس صار يشوف خطر في أشياء مو خطيرة.',
+       'شوفن الدائرة: فكرة مخيفة، بعدها الجسم ينذر بقلب يدق ومعدة تنقبض، بعدها نهرب أو نتجنب، فنرتاح لحظة… والقلق يتعلم إن الهروب هو الحل، ويكبر.',
+       'اليوم بنتعلم نكسر هذي الدائرة. اكتبن في جوالاتكن: وين تحسين القلق في جسمك؟ ومتى يشتغل الإنذار عندك أكثر؟'],
+  short:'اشرحي الدائرة بجملتين واتركي سؤال الجسم فقط.',
+  fields:[{k:'body',type:'chips',t:'وين تحسين القلق في جسمك؟',hint:'اختاري كل اللي ينطبق',opts:['القلب يدق','المعدة','الصدر وضيق النفس','الرأس','اليدين ترجف','البكاء','النوم','الأكل','أتجمد وما أتكلم']},
+          {k:'alarm_when',type:'text',t:'متى يشتغل جهاز الإنذار عندك أكثر؟',hint:'موقف، وقت، مكان، شخص… اكتبي براحتك'}]},
+ {id:'calm', min:8, name:'نهدّي الجسم',
+  say:['قبل ما نتعامل مع الأفكار، نهدّي الجسم. الجسم الهادئ يفكر أوضح.',
+       'اتبعن الدائرة على الشاشة: لما تكبر خذن شهيق من الأنف أربع ثواني، ولما تصغر طلعن الزفير من الفم ست ثواني. الزفير الأطول هو اللي يقول للجسم: أنا بأمان.',
+       'بعد خمس دورات ننتقل للعضلات: شدّي يدينك قبضة قوية… خمس ثواني… وارخيها. حسّي بالفرق. بعدها الكتفين لفوق عند الأذنين… وارخي. بعدها الوجه، كشّري… وارخي.',
+       'الحين قيمي توترك مرة ثانية في الجوال.'],
+  short:'ثلاث دورات تنفس فقط، والعضلات يدين وكتفين.',
+  fields:[{k:'mood_breath',type:'scale',min:0,max:10,t:'كم توترك بعد التنفس والاسترخاء؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
+ {id:'thought', min:12, name:'اصطياد الفكرة',
+  say:['هذا قلب جلستنا. القلق يكلمنا بأفكار نصدقها كأنها حقيقة. اليوم بنعاملها كأنها فرضية، ونفحصها مثل المحققة.',
+       'فكري في موقف يخوفك. اكتبيه، واكتبي الفكرة اللي جتك بالضبط، حتى لو كانت قاسية. مثلًا: «بأرسب وأهلي بيزعلون عليّ».',
+       'كم تصدقينها من ١٠٠؟ بعدها اكتبي: وش الدليل معها؟ ووش الدليل ضدها؟',
+       'وآخر سؤال وأهمه: لو صديقتك الغالية قالت لك نفس الفكرة، وش بتقولين لها؟',
+       'الحين ارجعي قيمي الفكرة. كم تصدقينها الحين؟ حتى لو نزلت عشرة بس، هذا إنجاز.'],
+  short:'احذفي دليل «مع» واكتفي بدليل «ضد» وسؤال الصديقة.',
+  fields:[{k:'situation',type:'text',t:'الموقف اللي يخوفك'},
+          {k:'thought',type:'text',t:'الفكرة اللي جتك بالضبط',hint:'اكتبيها مثل ما تسمعينها في راسك'},
+          {k:'belief_before',type:'scale',min:0,max:100,step:5,t:'كم تصدقينها؟',lo:'أبدًا',hi:'١٠٠٪'},
+          {k:'ev_for',type:'text',t:'وش الدليل اللي يأكدها؟'},
+          {k:'ev_against',type:'text',t:'وش الدليل اللي ينفيها؟',hint:'مرات عدّت على خير، أشياء نجحتي فيها، احتمالات ثانية'},
+          {k:'friend',type:'text',t:'لو صديقتك قالت لك هالفكرة، وش بتقولين لها؟'},
+          {k:'belief_after',type:'scale',min:0,max:100,step:5,t:'الحين… كم تصدقينها؟',lo:'أبدًا',hi:'١٠٠٪'}]},
+ {id:'kind', min:7, name:'الصوت الرحيم',
+  say:['كل وحدة فينا عندها صوت داخلي. عند بعضنا هذا الصوت قاسي جدًا: «أنتِ فاشلة، أنتِ ما تسوين شي، الكل أحسن منك».',
+       'هذا الصوت غالبًا تعلمناه من كلام سمعناه كثير. بس هو مو صوتك الحقيقي.',
+       'اكتبي جملة يقولها لك هذا الصوت القاسي. بعدها أعيدي كتابتها بصوت مدربة حنونة تحبك وتبغى لك الخير، صادقة بس رحيمة.',
+       'وتذكري القاعدة: قيمتي مو درجتي. أنتِ أكبر من أي اختبار ومن أي رقم.'],
+  short:'جملة واحدة قاسية وتحويلها، بدون نقاش طويل.',
+  fields:[{k:'critic',type:'text',t:'وش يقول لك الصوت القاسي؟'},
+          {k:'kind',type:'text',t:'أعيدي كتابتها بصوت مدربة حنونة',hint:'مثال: «تعبتي وذاكرتي، والنتيجة ما تحدد قيمتك»'}]},
+ {id:'card', min:7, name:'بطاقة الطوارئ',
+  say:['الحين بنسوي لكل وحدة بطاقة طوارئ شخصية، ترجعين لها لما يجيك القلق فجأة.',
+       'أول أداة: ٥ ٤ ٣ ٢ ١. لما تحسين إنك بتغرقين في القلق، دوري خمسة أشياء تشوفينها، أربعة تلمسينها، ثلاثة تسمعينها، شيئين تشمينهم، وشي واحد تتذوقينه. هذا يرجع عقلك للحظة الحالية.',
+       'جربنها الحين معي… خمسة أشياء تشوفينها في الغرفة.',
+       'وبينكن وبيني إشارة: لو وحدة حست بقلق قوي في الحصة، تحط يدها على قلبها، وأنا أفهم وأسمح لها تطلع دقيقتين تهدأ وترجع، بدون أسئلة.',
+       'كملن بطاقاتكن وصوّرنها شاشة.'],
+  short:'جربي ٥‑٤‑٣ فقط، واتفقي على الإشارة.',
+  fields:[{k:'card_kind',type:'text',t:'جملتي الرحيمة',hint:'من المرحلة اللي قبل، أو جملة جديدة',prefill:'kind'},
+          {k:'safe_person',type:'line',t:'شخص أرتاح لما أكلمه'},
+          {k:'calm_place',type:'line',t:'مكان يهديني'},
+          {k:'_card',type:'card'}]},
+ {id:'later', min:4, name:'القلق المؤجَّل',
+  say:['آخر أداة: وقت القلق المؤجل. اختاري ربع ساعة كل يوم، في نفس الوقت، تكتبين فيها كل همومك على ورقة.',
+       'وإذا جاك القلق في غير وقته، قولي له بهدوء: «مو الحين، لك وقتك الساعة كذا». بتستغربين إنه لما يجي وقته، نص الهموم تكون اختفت.',
+       'اختاري وقتك، واختاري أداة وحدة بس من اليوم بتجربينها هالأسبوع.'],
+  short:'اختيار الوقت والأداة فقط.',
+  fields:[{k:'worry_time',type:'chips1',t:'وقت قلقي اليومي',opts:['بعد الرجوع من المدرسة','بعد العصر','بعد المغرب','قبل العشاء']},
+          {k:'tool',type:'chips1',t:'الأداة اللي بجربها هالأسبوع',opts:['التنفس ٤‑٦','شد وإرخاء العضلات','٥‑٤‑٣‑٢‑١','اصطياد الفكرة','جملتي الرحيمة','وقت القلق المؤجل']}]},
+ {id:'close', min:2, name:'شكرًا لشجاعتك',
+  say:['اللي سويتنه اليوم يحتاج شجاعة. إنك تكتبين اللي في داخلك وتواجهين أفكارك، هذا مو شي بسيط.',
+       'آخر سؤال: كم توترك الحين؟ وإذا وحدة تبغى تكلمني بشكل خاص، تختار الخيار في الجوال، أو تكتب لي أي شي تبغاه.',
+       'بنرجع نلتقي كل أسبوع جلسة قصيرة. وتذكرن: قيمتكن مو درجاتكن.'],
+  short:'سؤال التوتر الأخير فقط.',
+  fields:[{k:'mood_after',type:'scale',min:0,max:10,t:'كم توترك الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'},
+          {k:'need_talk',type:'chips1',t:'تبين تكلمين معلمتك بشكل خاص؟',opts:['إيه، أبي أتكلم معها','لا، الحين أنا بخير']},
+          {k:'msg',type:'text',t:'رسالة لمعلمتك (اختياري)',hint:'محد يقرأها غيرها'}]}
+];
+const LABELS = {}; STAGES.forEach(s=>s.fields.forEach(f=>{if(f.t)LABELS[f.k]=f.t}));
+LABELS.mood_before='التوتر بالبداية'; LABELS.mood_breath='التوتر بعد التنفس'; LABELS.mood_after='التوتر بالنهاية';
+const RISK = ['انتحر','انتحار','اموت','أموت','موتي','ابي اموت','أبي أموت','اذي نفسي','أذي نفسي','أأذي','اذيت نفسي','أذيت نفسي','اجرح','أجرح','جرحت','اقتل نفسي','أقتل نفسي','ما ابي اعيش','ما أبي أعيش','ما ابغى اعيش','ما أبغى أعيش','انهي حياتي','أنهي حياتي','اختفي للابد','أختفي للأبد','مافي فايدة من حياتي','حبوب','اضرب نفسي','أضرب نفسي','يضربوني','يضربني','ضربني'];
+const norm = s => String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const RISKN = [...new Set(RISK.map(norm))];
+const isRisk = v => { const n = norm(v); return RISKN.some(w=>n.includes(w)); };
+
+/* ============ التوجيه ============ */
+const P = new URLSearchParams(location.search);
+if(P.get('t')!==null) teacherSetup();
+else if(P.get('d')) dashboard(P.get('d'), location.hash.slice(1));
+else if(P.get('p')) projector(P.get('p'), location.hash.slice(1));
+else student(P.get('c')||'');
+
+/* ============ الطالبة ============ */
+function student(code){
+  let sid = store.get('sid'); if(!sid){sid = Math.random().toString(36).slice(2)+Date.now().toString(36); store.set('sid',sid);}
+  let nick = store.get('nick_'+code) || '';
+  const answers = JSON.parse(store.get('ans_'+code)||'{}');
+  let stage = -1, timer = null;
+
+  function joinView(err){
+    app.innerHTML = `<div class="phone join">
+      <div class="brand"><span class="moon"></span>سَكينة</div>
+      <h1>مساحتك الآمنة</h1>
+      <p>ادخلي بالكود اللي على الشاشة، وباسم مستعار تحبينه.</p>
+      <input class="field codebox" id="jc" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(code)}">
+      <input class="field" id="jn" maxlength="24" placeholder="اسمك المستعار (مثل: غيمة، نجمة، فراشة)" value="${esc(nick)}">
+      <button class="btn" id="go" style="width:100%">ادخلي</button>
+      ${err?`<p class="err">${err}</p>`:''}
+      <div class="promise">🤍 اللي تكتبينه تقرأه معلمتك بس. زميلاتك ما يشوفون شي. ما فيه صح وغلط، اكتبي براحتك.</div>
+    </div>`;
+    $('#go').onclick = async ()=>{
+      const c = $('#jc').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); const n = $('#jn').value.trim();
+      if(c.length!==4) return joinView('اكتبي الكود من أربعة أرقام');
+      if(!n) return joinView('اختاري اسمًا مستعارًا');
+      try{ const s = await rpc('sakina_get_stage',{p_code:c}); if(s===null) return joinView('الكود غير صحيح، تأكدي منه');
+        code=c; nick=n; store.set('nick_'+code,nick);
+        Object.assign(answers, JSON.parse(store.get('ans_'+code)||'{}'));
+        await rpc('sakina_save',{p_code:code,p_sid:sid,p_nick:nick,p_field:'_joined',p_value:'1'});
+        history.replaceState(null,'',BASE+'?c='+code); loop();
+      }catch(e){ joinView('ما قدرنا نتصل، تأكدي من الإنترنت'); }
+    };
+  }
+  async function loop(){
+    try{ const s = await rpc('sakina_get_stage',{p_code:code}); if(s!==null && s!==stage){ stage=s; render(); } }catch(e){}
+    clearTimeout(timer); timer = setTimeout(loop, 3000);
+  }
+  const pending = {};
+  function save(k,v){
+    answers[k]=v; store.set('ans_'+code, JSON.stringify(answers));
+    clearTimeout(pending[k]);
+    pending[k] = setTimeout(async ()=>{
+      try{ await rpc('sakina_save',{p_code:code,p_sid:sid,p_nick:nick,p_field:k,p_value:String(v)}); flash(); }catch(e){}
+    }, 700);
+  }
+  function flash(){ const s=$('#saved'); s.classList.add('show'); clearTimeout(s._t); s._t=setTimeout(()=>s.classList.remove('show'),1200); }
+  function render(){
+    const st = STAGES[stage]; if(!st) return;
+    let h = `<div class="phone"><div class="brand"><span class="moon"></span>سَكينة <span class="muted" style="font-family:var(--body);font-size:.85rem;margin-inline-start:auto">${esc(nick)}</span></div>
+      <div class="stagehead"><div class="k">المرحلة ${ar(stage+1)} من ${ar(STAGES.length)}</div><h2>${st.name}</h2></div>`;
+    st.fields.forEach(f=>{
+      let v = answers[f.k]; if((v===undefined||v==='') && f.prefill) v = answers[f.prefill]||'';
+      h += `<div class="q">`;
+      if(f.type==='card'){ h += cardHTML(); }
+      else{
+        h += `<label class="t">${f.t}</label>${f.hint?`<div class="hint">${f.hint}</div>`:''}`;
+        if(f.type==='text') h += `<textarea class="field" rows="3" data-k="${f.k}">${esc(v||'')}</textarea>`;
+        if(f.type==='line') h += `<input class="field" data-k="${f.k}" value="${esc(v||'')}">`;
+        if(f.type==='scale'){ const val = v!==undefined?v:Math.round((f.min+f.max)/2);
+          h += `<div class="scale"><input type="range" min="${f.min}" max="${f.max}" step="${f.step||1}" value="${val}" data-k="${f.k}"><output>${ar(val)}</output></div><div class="scale-ends"><span>${f.lo} ${ar(f.min)}</span><span>${ar(f.max)} ${f.hi}</span></div>`; }
+        if(f.type==='chips'||f.type==='chips1'){ const sel = (v||'').split('|');
+          h += `<div class="chips" data-k="${f.k}" data-one="${f.type==='chips1'?1:0}">${f.opts.map(o=>`<button class="chip ${sel.includes(o)?'on':''}">${o}</button>`).join('')}</div>`; }
+      }
+      h += `</div>`;
+    });
+    h += `<p class="muted" style="text-align:center;margin-top:30px;font-size:.9rem">كتابتك تنحفظ تلقائيًا. الشاشة تنتقل مع معلمتك.</p></div>`;
+    app.innerHTML = h; window.scrollTo(0,0);
+    app.querySelectorAll('textarea[data-k],input.field[data-k]').forEach(el=>el.oninput=()=>{save(el.dataset.k,el.value); refreshCard();});
+    app.querySelectorAll('input[type=range]').forEach(el=>{ const o=el.nextElementSibling;
+      el.oninput=()=>{o.textContent=ar(el.value); save(el.dataset.k,el.value);}; });
+    app.querySelectorAll('.chips').forEach(box=>box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+      if(box.dataset.one==='1') box.querySelectorAll('.chip').forEach(x=>x!==b&&x.classList.remove('on'));
+      b.classList.toggle('on');
+      save(box.dataset.k,[...box.querySelectorAll('.chip.on')].map(x=>x.textContent).join('|'));
+    }));
+    // prefilled values get saved once
+    st.fields.forEach(f=>{ if(f.prefill && !answers[f.k] && answers[f.prefill]) save(f.k, answers[f.prefill]); });
+  }
+  function cardHTML(){
+    return `<div class="card-sos" id="sos"><h3>بطاقة طوارئ ${esc(nick)}</h3>
+      <div class="row"><b>أول ما يجيني القلق</b>أتنفس: شهيق ٤ ثواني… زفير ٦ ثواني</div>
+      <div class="row"><b>أرجع للحظة</b><div class="fivefour"><div><span>٥</span>أشوف</div><div><span>٤</span>ألمس</div><div><span>٣</span>أسمع</div><div><span>٢</span>أشم</div><div><span>١</span>أتذوق</div></div></div>
+      <div class="row"><b>أقول لنفسي</b><div class="kind" data-c="card_kind">${esc(answers.card_kind||answers.kind||'…')}</div></div>
+      <div class="row"><b>أكلم</b><span data-c="safe_person">${esc(answers.safe_person||'…')}</span></div>
+      <div class="row"><b>أروح</b><span data-c="calm_place">${esc(answers.calm_place||'…')}</span></div>
+      <div class="row"><b>في الحصة</b>أحط يدي على قلبي، وأطلع دقيقتين وأرجع</div>
+      <div class="row" style="font-family:var(--head);color:var(--glow)">قيمتي مو درجتي</div>
+    </div><p class="muted" style="font-size:.88rem;margin-top:8px">صوّري البطاقة شاشة واحفظيها 📸</p>`;
+  }
+  function refreshCard(){ document.querySelectorAll('[data-c]').forEach(el=>{ el.textContent = answers[el.dataset.c] || '…'; }); }
+
+  if(code && nick){ history.replaceState(null,'',BASE+'?c='+code); (async()=>{ try{ const s = await rpc('sakina_get_stage',{p_code:code}); if(s===null) return joinView(); loop(); }catch(e){ joinView('ما قدرنا نتصل، تأكدي من الإنترنت'); } })(); }
+  else joinView();
+}
+
+/* ============ المعلمة: تجهيز ============ */
+async function teacherSetup(){
+  app.innerHTML = `<div class="setup"><div class="brand"><span class="moon"></span>سَكينة</div><h1>نجهز الجلسة…</h1></div>`;
+  let room = null;
+  const saved = store.get('room'); if(saved){ try{ const r = JSON.parse(saved); const s = await rpc('sakina_get_stage',{p_code:r.code}); if(s!==null) room = r; }catch(e){} }
+  async function fresh(){ room = await rpc('sakina_create_room',{}); store.set('room', JSON.stringify(room)); draw(); }
+  function draw(){
+    const dashURL = BASE+'?d='+room.code+'#'+room.key;
+    const projURL = BASE+'?p='+room.code+'#'+room.key;
+    app.innerHTML = `<div class="setup"><div class="brand"><span class="moon"></span>سَكينة</div>
+      <h1>الجلسة جاهزة</h1><p class="muted">كود الطالبات: <b style="color:var(--glow);font-family:var(--head);font-size:1.6rem;letter-spacing:.2em">${room.code}</b></p>
+      <div class="panel"><div class="two"><div class="qrsmall" id="qd"></div>
+        <div><h3>١. افتحي لوحتك على جوالك</h3><p class="muted">امسحي الرمز بجوالك قبل ما تشغلين البروجكتر. فيها ما تقولينه في كل مرحلة، وإجابات الطالبات، وتنقلين المراحل منها.</p>
+        <p class="warn">لا تعرضين هذا الرمز على البروجكتر، هو مفتاح الإجابات.</p></div></div></div>
+      <div class="panel"><h3>٢. شغّلي شاشة العرض</h3><p class="muted" style="margin:6px 0 14px">افتحيها على اللابتوب الموصول بالبروجكتر، واضغطي F11 لملء الشاشة.</p>
+        <a class="btn" href="${projURL}">ابدئي العرض</a></div>
+      <div class="panel"><p class="muted">جلسة جديدة لفصل ثاني؟</p><button class="btn ghost" id="nw" style="margin-top:10px">جلسة جديدة</button></div>
+    </div>`;
+    qr($('#qd'),dashURL,300);
+    $('#nw').onclick = fresh;
+  }
+  try{ room ? draw() : await fresh(); }catch(e){ app.innerHTML = `<div class="setup"><h1>ما قدرنا نتصل</h1><p class="muted">تأكدي من الإنترنت وحدّثي الصفحة.</p></div>`; }
+}
+
+/* ============ شاشة العرض ============ */
+function projector(code, key){
+  let stage = 0, joined = 0, timer = null, sceneTimer = null, startAt = Date.now();
+  const joinURL = BASE+'?c='+code;
+  async function setStage(s){ s=Math.max(0,Math.min(STAGES.length-1,s)); stage=s; draw(); try{ await rpc('sakina_set_stage',{p_code:code,p_key:key,p_stage:s}); }catch(e){} }
+  async function poll(){
+    try{ const s = await rpc('sakina_get_stage',{p_code:code}); if(s!==null && s!==stage){ stage=s; draw(); }
+      const a = await rpc('sakina_answers_for',{p_code:code,p_key:key});
+      if(a){ const n = new Set(a.map(x=>x.sid)).size; if(n!==joined){ joined=n; const j=$('#jn'); if(j) j.textContent = ar(joined); } }
+    }catch(e){}
+    clearTimeout(timer); timer = setTimeout(poll, 3000);
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown') setStage(stage+1); if(e.key==='ArrowRight'||e.key==='PageUp') setStage(stage-1); });
+  function draw(){
+    clearInterval(sceneTimer);
+    const st = STAGES[stage];
+    app.innerHTML = `<div class="proj">
+      <div class="top"><div class="brand"><span class="moon"></span>سَكينة</div>
+        <div class="joinpill">الكود <b>${code}</b></div></div>
+      <div class="stage"><div class="scene" id="sc"></div></div>
+      <div class="bottom"><div class="dots">${STAGES.map((_,i)=>`<i class="${i===stage?'on':''}"></i>`).join('')}</div>
+        <div class="clock" id="clk">${ar(st.min)} دقائق</div>
+        <div class="navbtns"><button id="pv">السابق</button><button id="nx">التالي</button></div></div></div>`;
+    $('#pv').onclick=()=>setStage(stage-1); $('#nx').onclick=()=>setStage(stage+1);
+    SCENES[st.id]($('#sc'));
+  }
+  const SCENES = {
+    welcome(el){
+      el.innerHTML = `<div class="welcome-grid"><div>
+        <div class="eyebrow">اليوم مو حصة… اليوم لكِ</div>
+        <h1 style="font-size:5vw">مساحتك الآمنة</h1>
+        <div class="bigcode">${code}</div>
+        <ul class="rules"><li>اكتبي باسم مستعار</li><li>محد يقرأ كتابتك غير معلمتك</li><li>ما فيه صح وغلط</li></ul>
+        <div class="joined">دخلت <b id="jn">${ar(joined)}</b> 🤍</div></div>
+        <div class="qrwrap" id="qr"></div></div>`;
+      qr($('#qr'),joinURL,600);
+    },
+    alarm(el){
+      const nodes=[['فكرة مخيفة','«بأرسب»',50,8],['الجسم ينذر','قلب يدق، معدة',8,50],['أهرب وأتجنب','راحة لحظية',50,92],['القلق يكبر','والهروب صار هو الحل',92,50]];
+      el.innerHTML = `<div class="eyebrow">القلق مو ضعف</div><h1 style="font-size:4.4vw;margin-bottom:0">جهاز إنذار… حساس زيادة</h1>
+        <div class="cycle"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(242,182,109,.5)" stroke-width=".6" stroke-dasharray="3 3" style="animation:cyclespin 4s linear infinite"/></svg>
+        ${nodes.map((n,i)=>`<div class="node" style="left:${n[2]}%;top:${n[3]}%;animation-delay:${.5+i*.9}s">${n[0]}<em>${n[1]}</em></div>`).join('')}</div>`;
+    },
+    calm(el){
+      el.innerHTML = `<div class="tabs-mini"><button class="on" data-m="b">التنفس ٤‑٦</button><button data-m="m">العضلات</button></div><div id="cm"></div>`;
+      const cm = el.querySelector('#cm');
+      const breath = ()=>{ clearInterval(sceneTimer);
+        cm.innerHTML = `<div class="orb-wrap"><div class="orb run"></div><div class="orb-label" id="ol">شهيق</div><div class="orb-count" id="oc"></div></div>`;
+        let t=0, cycles=0; const ol=$('#ol'), oc=$('#oc');
+        const tick=()=>{ const p=t%10; if(p===0&&t>0) cycles++;
+          ol.textContent = p<4 ? 'شهيق' : 'زفير'; oc.textContent = 'الدورة ' + ar(cycles+1) + ' — ' + (p<4? ar(4-p) : ar(10-p)); t++; };
+        tick(); sceneTimer=setInterval(tick,1000); };
+      const muscles = ()=>{ clearInterval(sceneTimer);
+        const parts=[['اليدين','قبضة قوية'],['الكتفين','لفوق عند الأذنين'],['الوجه','كشّري بقوة']];
+        cm.innerHTML = `<div class="orb-label" id="ml" style="margin-bottom:2vh">شدّي</div><div class="pmr">${parts.map(p=>`<div>${p[0]}<small>${p[1]}</small></div>`).join('')}</div><div class="orb-count" id="mc" style="margin-top:3vh"></div>`;
+        let t=0; const boxes=cm.querySelectorAll('.pmr div');
+        const tick=()=>{ const i=Math.floor(t/10)%3, p=t%10; boxes.forEach((b,j)=>b.classList.toggle('on',j===i));
+          $('#ml').textContent = p<5?'شدّي… '+ar(5-p):'وارخي… حسّي بالفرق'; t++; };
+        tick(); sceneTimer=setInterval(tick,1000); };
+      el.querySelectorAll('.tabs-mini button').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.tabs-mini button').forEach(x=>x.classList.toggle('on',x===b)); b.dataset.m==='b'?breath():muscles(); });
+      breath();
+    },
+    thought(el){
+      const s=['الموقف','الفكرة بالضبط','كم أصدقها؟','الدليل معها','الدليل ضدها','لو صديقتي قالتها؟'];
+      el.innerHTML = `<div class="eyebrow">الفكرة مو حقيقة… الفكرة فرضية</div><h1 style="font-size:4.6vw">اصطياد الفكرة</h1>
+        <div class="steps">${s.map((x,i)=>`<div style="animation-delay:${.4+i*.35}s"><b>${ar(i+1)}</b>${x}</div>`).join('')}</div>
+        <p class="lead" style="margin-top:4vh;opacity:0;animation:pop .8s 2.8s forwards">وبعدها… كم تصدقينها الحين؟</p>`;
+    },
+    kind(el){
+      el.innerHTML = `<div class="eyebrow">الصوت الرحيم</div><div class="motto">قيمتي مو درجتي</div>
+        <div class="vs"><div class="harsh"><small>الصوت القاسي</small>«أنتِ فاشلة، كل البنات أحسن منك»</div><div class="arrow">←</div>
+        <div class="soft"><small>صوت المدربة الحنونة</small>«تعبتي وحاولتي، وتقدرين تتعلمين من هالمرة»</div></div>`;
+    },
+    card(el){
+      const s=[['٥','أشياء أشوفها'],['٤','أشياء ألمسها'],['٣','أصوات أسمعها'],['٢','أشياء أشمها'],['١','شي أتذوقه']];
+      el.innerHTML = `<div class="eyebrow">بطاقة الطوارئ</div><h1 style="font-size:4.4vw">ارجعي للحظة</h1>
+        <div class="senses">${s.map((x,i)=>`<div style="animation-delay:${.3+i*.4}s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+        <p class="lead" style="margin-top:4vh">🤍 الإشارة بيننا: يدك على قلبك… دقيقتين وترجعين</p>`;
+    },
+    later(el){
+      el.innerHTML = `<div class="eyebrow">وقت القلق المؤجَّل</div><h1 style="font-size:4.4vw">«مو الحين… لك وقتك»</h1>
+        <div class="dial"></div><p class="lead">ربع ساعة كل يوم، نفس الوقت، ورقة وقلم</p>`;
+    },
+    close(el){
+      el.innerHTML = `<div class="orb-wrap"><div class="orb run" style="width:22vh;height:22vh"></div></div>
+        <h1 style="margin-top:4vh">شكرًا لشجاعتك</h1><p class="lead">اللي سويتيه اليوم يحتاج قلب قوي… وأنتِ عندك هالقلب</p>`;
+    }
+  };
+  draw(); poll();
+}
+
+/* ============ لوحة المعلمة ============ */
+function dashboard(code, key){
+  let stage = 0, data = [], filter = 'all', timer = null, confirmDel = false;
+  async function setStage(s){ s=Math.max(0,Math.min(STAGES.length-1,s)); stage=s; draw(); try{ await rpc('sakina_set_stage',{p_code:code,p_key:key,p_stage:s}); }catch(e){} }
+  async function poll(){
+    try{ const s = await rpc('sakina_get_stage',{p_code:code}); const a = await rpc('sakina_answers_for',{p_code:code,p_key:key});
+      if(a===null){ app.innerHTML = `<div class="setup"><h1>الجلسة غير موجودة</h1><p class="muted">ممكن انحذفت أو الرابط ناقص.</p></div>`; return; }
+      const changed = s!==stage || JSON.stringify(a)!==JSON.stringify(data); stage = s??stage; data = a; if(changed) draw();
+    }catch(e){}
+    clearTimeout(timer); timer = setTimeout(poll, 4000);
+  }
+  function students(){
+    const m = {}; data.forEach(r=>{ (m[r.sid] ||= {sid:r.sid,nick:r.nick,a:{},t:r.t}); m[r.sid].a[r.f]=r.v; m[r.sid].nick=r.nick; });
+    return Object.values(m).map(s=>{ s.risk = Object.entries(s.a).some(([k,v])=>k[0]!=='_'&&isRisk(v)); s.talk = (s.a.need_talk||'').startsWith('إيه'); return s; });
+  }
+  const avg = (list,k)=>{ const v=list.map(s=>parseFloat(s.a[k])).filter(x=>!isNaN(x)); return v.length? (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1) : '–'; };
+  function hl(v){ let h = esc(v); RISK.forEach(w=>{ h = h.split(esc(w)).join(`<mark>${esc(w)}</mark>`); }); return h; }
+  function draw(){
+    const st = STAGES[stage], list = students();
+    const shown = list.filter(s=> filter==='all' || (filter==='flag' && (s.risk||s.talk)) );
+    shown.sort((a,b)=>(b.risk+b.talk)-(a.risk+a.talk));
+    const order = STAGES.flatMap(x=>x.fields.filter(f=>f.type!=='card').map(f=>f.k));
+    const openY = window.scrollY;
+    app.innerHTML = `<div class="dash">
+      <div class="dash-top"><div class="brand"><span class="moon"></span>سَكينة <span class="muted" style="font-family:var(--body);font-size:.9rem">· لوحتك · كود ${code}</span></div>
+        <div class="ctrl"><button id="pv">→</button><span class="now">${ar(stage+1)}. ${st.name}</span><button id="nx">←</button></div></div>
+      <div class="script"><h3>ما تقولينه الحين · ${ar(st.min)} دقائق</h3>${st.say.map(p=>`<p>${p}</p>`).join('')}<div class="short">إذا ضاق الوقت: ${st.short}</div></div>
+      <div class="stats"><div class="stat"><b>${ar(list.length)}</b><span>طالبة دخلت</span></div>
+        <div class="stat"><b>${ar(avg(list,'mood_before'))}</b><span>التوتر بالبداية</span></div>
+        <div class="stat"><b>${ar(avg(list,'mood_breath'))}</b><span>بعد التنفس</span></div>
+        <div class="stat"><b>${ar(avg(list,'mood_after'))}</b><span>بالنهاية</span></div></div>
+      <div class="filters"><button class="chip ${filter==='all'?'on':''}" data-f="all">الكل</button><button class="chip ${filter==='flag'?'on':''}" data-f="flag">تحتاج متابعة (${ar(list.filter(s=>s.risk||s.talk).length)})</button></div>
+      <div class="cards">${shown.map(s=>`<div class="scard ${s.risk?'flag':''}"><h4>${esc(s.nick)} <span>${s.risk?'<span class="tag">تحتاج متابعة اليوم</span>':''} ${s.talk?'<span class="tag talk">تبي تتكلم معك</span>':''}</span></h4>
+        <div class="moods">${['mood_before','mood_breath','mood_after'].filter(k=>s.a[k]!==undefined).map(k=>`<span>${LABELS[k]}: ${ar(s.a[k])}</span>`).join('')}${s.a.belief_before!==undefined?`<span>تصديق الفكرة: ${ar(s.a.belief_before)}٪ ← ${ar(s.a.belief_after??'–')}٪</span>`:''}</div>
+        <dl>${order.filter(k=>!k.startsWith('mood')&&!k.startsWith('belief')&&s.a[k]).map(k=>`<div><dt>${LABELS[k]||k}</dt><dd>${hl(String(s.a[k]).split('|').join('، '))}</dd></div>`).join('')}</dl></div>`).join('') || '<p class="muted">ما فيه إجابات للحين.</p>'}</div>
+      <div class="danger"><h3 style="margin-bottom:6px">بعد ما تخلصين</h3><p class="muted" style="margin-bottom:12px">احذفي الجلسة وكل الإجابات نهائيًا حفاظًا على خصوصية الطالبات. صوّري أو انسخي اللي تحتاجينه قبل.</p>
+        <button class="btn" id="del">${confirmDel?'متأكدة؟ اضغطي مرة ثانية للحذف':'احذفي الجلسة'}</button></div>
+    </div>`;
+    window.scrollTo(0,openY);
+    $('#pv').onclick=()=>setStage(stage-1); $('#nx').onclick=()=>setStage(stage+1);
+    app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f; draw();});
+    $('#del').onclick = async ()=>{ if(!confirmDel){ confirmDel=true; draw(); setTimeout(()=>{confirmDel=false; draw();},5000); return; }
+      try{ await rpc('sakina_delete_room',{p_code:code,p_key:key}); store.set('room',''); clearTimeout(timer);
+        app.innerHTML = `<div class="setup"><div class="brand"><span class="moon"></span>سَكينة</div><h1>انحذفت الجلسة 🤍</h1><p class="muted">كل الإجابات انمسحت نهائيًا.</p></div>`; }catch(e){} };
+  }
+  draw(); poll();
+}
+</script>
+</body>
+</html>
