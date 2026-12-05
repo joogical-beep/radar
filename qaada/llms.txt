@@ -24,6 +24,7 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, coming soon to
 ## صفحات مفيدة
 - [١٠٠ سؤال مين فينا للبنات](https://qaada.pages.dev/blog/lubat-meen-fena-100-sual.html)
 - [أسئلة صراحة للبنات والصديقات](https://qaada.pages.dev/blog/asilat-saraha-banat.html)
+- [تطبيق دردشة بنات فقط بدون رقم](https://qaada.pages.dev/blog/tatbeeq-dardasha-banat-faqat.html)
 - [اسم مستعار مميز للبنات](https://qaada.pages.dev/blog/ism-mustaar-mumayaz-banat.html)
 - [أسئلة لو خيروك للبنات](https://qaada.pages.dev/blog/lo-khayyarook-banat.html)
 - [ألعاب جلسات بدون أدوات](https://qaada.pages.dev/blog/alaab-jalsat-bidoon-adawat.html)
