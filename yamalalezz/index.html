@@ -95,19 +95,23 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 #game{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .hud{position:absolute;top:34px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;opacity:0;transition:opacity .6s;z-index:3}
 .hud.on{opacity:1}
+.ghint{position:absolute;bottom:84px;inset-inline:0;margin:0;font-size:19px;font-weight:600;color:var(--dawn);opacity:0;transition:opacity .6s;z-index:3;text-shadow:0 2px 10px #000}
+.ghint.on{opacity:1;animation:hintp 1.4s ease-in-out infinite}
+@keyframes hintp{50%{transform:scale(1.07)}}
 .hud b{font-family:var(--display);font-size:30px;color:var(--dawn);margin-inline-start:6px}
 .hud .miss b{color:#ff8a6a}
 .hud i{flex:1;height:4px;border-radius:4px;background:rgba(245,238,223,.2);overflow:hidden}
 .hud i u{display:block;height:100%;width:100%;background:var(--dawn)}
 </style>
 <section class="scene" id="game" data-snd="hamasa" aria-label="احمِ السماء">
-  <div class="hud" id="hud"><span>اعتراض<b id="gh">٠</b></span><i><u id="gt"></u></i><span class="miss">أفلت<b id="gm">٠</b></span></div>
+  <div class="hud" id="hud"><span>تم صدّه<b id="gh">٠</b></span><i><u id="gt"></u></i><span class="miss">أفلت<b id="gm">٠</b></span></div>
   <div class="beats">
-    <div class="beat"><p class="key" style="font-size:clamp(34px,9.4vw,62px)">السماء الآن مسؤوليتك.</p><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">المس كل خطر قبل أن يصل.</p></div>
+    <div class="beat"><p class="key" style="font-size:clamp(32px,8.8vw,58px)">صواريخ معادية تتجه إلى المدينة.</p><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">المس كل صاروخ لتصدّه قبل أن يصل.</p></div>
     <div class="beat"><p class="key" id="gscore" style="font-size:clamp(32px,8.8vw,58px)"></p></div>
     <div class="beat"><p class="say1">هذه ثوانٍ فقط من ليلتهم.</p></div>
     <div class="beat"><p class="key" style="font-size:clamp(32px,8.8vw,58px)">يعيشونها كل ليلة، والخطأ فيها أرواح.</p></div>
   </div>
+  <p class="ghint" id="ghint">المس الصاروخ لتصدّه</p>
 </section>
 
 <style>
@@ -169,7 +173,7 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
   <div class="beats">
     <div class="beat crown" data-t="5400"><p class="hon">صاحب السمو الملكي</p><i></i><p class="name" data-words="300">الأمير محمد بن سلمان</p><i></i><p class="rank">ولي العهد رئيس مجلس الوزراء، حفظه الله</p></div>
     <div class="beat" data-t="3000"><p class="say1">قائدٌ يؤدّي التحية لجنوده.</p></div>
-    <div class="beat" data-t="7000"><p class="key" id="saltxt">الآن دورنا.</p><button class="enter" id="salute" type="button">أدِّ التحية</button></div>
+    <div class="beat" data-t="8200" data-snd="redline"><p class="key" id="saltxt">الآن دورنا.</p><button class="enter" id="salute" type="button">أدِّ التحية</button></div>
   </div>
 </section>
 
@@ -180,15 +184,15 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 #word .bg{object-position:38% 62%;filter:contrast(1.08) brightness(.95)}
 #word::after{background:linear-gradient(180deg,rgba(6,10,21,.9) 0%,rgba(6,10,21,.72) 34%,rgba(6,10,21,.05) 58%,rgba(6,10,21,.1) 80%,#060a15 100%)}
 .quote{font-family:var(--holy);font-weight:700;font-size:clamp(34px,9.2vw,62px);line-height:1.75;color:#fff;text-wrap:balance;text-shadow:0 0 36px rgba(230,189,110,.55),0 2px 16px rgba(0,0,0,.9)}
-.quote .w:nth-last-child(-n+4){color:var(--dawn)}
+.quote .w:nth-child(3),.quote .w:nth-child(6),.quote .w:nth-child(9){color:var(--dawn)}
 .by{font-size:16px;color:var(--dawn)}
 </style>
-<section class="scene royal" id="word" data-snd="redline" aria-label="كلمة ولي العهد">
+<section class="scene royal" id="word" data-snd="speech" aria-label="من الخطاب الملكي">
   <img class="bg" src="among.jpg" alt="">
   <div class="frame" aria-hidden="true"></div>
   <div class="beats">
-    <div class="beat" data-t="2000"><p class="say1">وقال كلمته.</p></div>
-    <div class="beat" data-t="7200"><p class="quote" data-words="300">المحافظة على استقرار الوطن وأمنه وسيادته التي لا نقبل المساس بها</p><p class="by">سمو ولي العهد، ٢٤ نوفمبر ٢٠٢٦</p></div>
+    <div class="beat" data-t="2600"><p class="say1">وجاء في الخطاب الملكي:</p></div>
+    <div class="beat" data-t="9200"><p class="quote" data-words="480">ليبقى الأمن مظلةً لبلادنا، والاستقرار درعًا لها، والازدهار نهجها</p><p class="by">الخطاب الملكي في مجلس الشورى، ٣٠ سبتمبر ٢٠٢٦</p></div>
   </div>
 </section>
 
@@ -221,7 +225,7 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .say.done{color:var(--dawn);text-shadow:0 0 30px rgba(230,189,110,.6)}
 .h{font-size:clamp(30px,7.8vw,48px);line-height:1.55;color:var(--dawn)}
 </style>
-<section class="scene" id="watch" data-snd="nasr" aria-label="نوبة الحراسة">
+<section class="scene" id="watch" data-snd="nidafe" aria-label="نوبة الحراسة">
   <h2 class="h">الآن قِف مكانه اثنتي عشرة ثانية</h2>
   <p class="sub">ضغطة مطوّلة على الدائرة دون رفع الإصبع.</p>
   <button class="hold" id="hold" type="button" aria-describedby="say">
@@ -278,7 +282,7 @@ textarea{min-height:112px;resize:vertical}
     <img class="sign" src="sign.png" alt="توقيع المعلمة">
     <span>إشراف مديرة المدرسة: الأستاذة سلطانة الدويش</span>
     <span>مشاركة في حملة «يا مال العز» التي أطلقها برنامج «اعتزاز».</span>
-    <small>الأحداث من البيانات المعلنة للدفاع المدني وقوات التحالف كما نقلتها وسائل الإعلام، ديسمبر ٢٠٢٦. وكلمة سمو ولي العهد بمناسبة إقرار ميزانية ٢٠٢٧.</small>
+    <small>الأحداث من البيانات المعلنة للدفاع المدني وقوات التحالف كما نقلتها وسائل الإعلام، ديسمبر ٢٠٢٦. والاقتباس من الخطاب الملكي في مجلس الشورى، ٣٠ سبتمبر ٢٠٢٦.</small>
   </div>
 </section>
 </main>
@@ -295,6 +299,8 @@ textarea{min-height:112px;resize:vertical}
 <audio id="a-hamasa" src="hamasa.mp3" preload="auto"></audio>
 <audio id="a-beat" src="beat.mp3" preload="auto"></audio>
 <audio id="a-nasr" src="nasr.mp3" preload="auto"></audio>
+<audio id="a-speech" src="speech.mp3" preload="auto"></audio>
+<audio id="a-nidafe" src="nidafe.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -312,7 +318,7 @@ textarea{min-height:112px;resize:vertical}
     beats.forEach(function(b){ total += +b.getAttribute('data-t'); });
     return {el: el, beats: beats, total: total, snd: el.getAttribute('data-snd') || '', at: +el.getAttribute('data-at') || 0};
   });
-  var GI = 2, G = {on: false, t: 0, list: [], fx: [], hit: 0, miss: 0, next: 0, done: false};
+  var GI = 2, G = {on: false, phase: '', t: 0, tutT: 0, list: [], fx: [], hit: 0, miss: 0, next: 0, done: false};
   var LAST = S.length - 1, cur = 0, bi = 0, bEl = 0, sEl = 0, lastT = 0, paused = false, dawnK = 0, started = false;
 
   var bars = document.getElementById('bars'), fills = [];
@@ -323,7 +329,9 @@ textarea{min-height:112px;resize:vertical}
   function beat(i){
     var sc = S[cur]; bi = i; bEl = 0;
     sc.beats.forEach(function(b, n){ b.classList.toggle('on', n === i); b.classList.toggle('off', n < i); });
-    var fx = sc.beats[i] && sc.beats[i].getAttribute('data-fx');
+    var fx = sc.beats[i] && sc.beats[i].getAttribute('data-fx'), bs = sc.beats[i] && sc.beats[i].getAttribute('data-snd');
+    if (bs) sound(bs, 0);
+    if (fx === 'flash') sfx('impact');
     if (fx === 'shot') fire(true);
     if (fx === 'flash' && !still){ flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
   }
@@ -363,7 +371,7 @@ textarea{min-height:112px;resize:vertical}
   document.addEventListener('visibilitychange', function(){ if (document.hidden) pauseAll(); else if (!paused) resume(); });
 
   /* الصوت: مسار واحد فقط مسموع في كل لحظة، والانتقال بينها تدرّج حقيقي */
-  var NAMES = ['night','rijal','redline','hamasa','beat','nasr'], A = {}, vol = {}, gains = {}, AC = null;
+  var NAMES = ['night','rijal','redline','hamasa','beat','nasr','speech','nidafe'], A = {}, vol = {}, gains = {}, AC = null;
   NAMES.forEach(function(k){ A[k] = document.getElementById('a-' + k); vol[k] = 0; });
   var want = '', muted = false, snd = document.getElementById('snd'), stopT = {};
   function ramp(k, to, secs){
@@ -374,7 +382,7 @@ textarea{min-height:112px;resize:vertical}
   }
   function sound(name, at){
     if (!started || !name || !A[name]) { want = name; return; }
-    if (name === want && name !== 'redline'){ if (!paused && A[name].paused && !A[name].ended) safePlay(A[name]); return; }
+    if (name === want){ if (!paused && A[name].paused && !A[name].ended) safePlay(A[name]); return; }
     want = name;
     NAMES.forEach(function(k){
       clearTimeout(stopT[k]);
@@ -386,6 +394,18 @@ textarea{min-height:112px;resize:vertical}
     try { if (name !== 'night') a.currentTime = at || 0; } catch(_){}
     ramp(name, 0, 0); ramp(name, 1, 1.8);
     if (!paused) safePlay(a);
+  }
+  var nbuf = null;
+  function sfx(kind){
+    if (!AC || muted || paused) return;
+    try {
+      if (!nbuf){ nbuf = AC.createBuffer(1, AC.sampleRate * 1.6, AC.sampleRate); var ch = nbuf.getChannelData(0); for (var i = 0; i < ch.length; i++) ch[i] = Math.random()*2 - 1; }
+      var P = {hit: [1400, 110, .55, .7], miss: [260, 50, .5, .8], impact: [320, 38, .8, 1.5]}[kind], now = AC.currentTime;
+      var src = AC.createBufferSource(); src.buffer = nbuf;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(P[0], now); lp.frequency.exponentialRampToValueAtTime(P[1], now + P[3]);
+      var g = AC.createGain(); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(P[2], now + .02); g.gain.exponentialRampToValueAtTime(.0001, now + P[3]);
+      src.connect(lp); lp.connect(g); g.connect(AC.destination); src.start(now); src.stop(now + P[3] + .05);
+    } catch(_){}
   }
   function safePlay(a){ var p = a.play(); if (p && p.catch) p.catch(function(){}); }
   function fades(dt){
@@ -470,17 +490,36 @@ textarea{min-height:112px;resize:vertical}
       }
     }
     for (var g2 = G.list.length - 1; g2 >= 0; g2--){
-      var th = G.list[g2];
-      x.strokeStyle = 'rgba(255,120,80,.75)'; x.lineWidth = 2.2;
-      x.beginPath(); x.moveTo(th.x - th.vx*220, th.y - th.vy*220); x.lineTo(th.x, th.y); x.stroke();
-      x.globalAlpha = .35; x.fillStyle = '#ff7a50'; x.beginPath(); x.arc(th.x, th.y, 13, 0, 6.28); x.fill();
-      x.globalAlpha = 1; x.fillStyle = '#ffe3d2'; x.beginPath(); x.arc(th.x, th.y, 5, 0, 6.28); x.fill();
+      var th = G.list[g2], an = Math.atan2(th.vy || 1, th.vx || 0);
+      x.save(); x.translate(th.x, th.y); x.rotate(an);
+      var fl = x.createLinearGradient(-58, 0, -12, 0); fl.addColorStop(0, 'rgba(255,150,80,0)'); fl.addColorStop(1, 'rgba(255,170,90,.95)');
+      x.strokeStyle = fl; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(-58, 0); x.lineTo(-13, 0); x.stroke();
+      x.fillStyle = '#e9edf3'; x.fillRect(-13, -4, 22, 8);
+      x.fillStyle = '#ff4a2e'; x.beginPath(); x.moveTo(9, -4); x.lineTo(20, 0); x.lineTo(9, 4); x.closePath(); x.fill();
+      x.fillStyle = '#9aa6b8'; x.beginPath(); x.moveTo(-13, -4); x.lineTo(-19, -9); x.lineTo(-8, -4); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(-13, 4); x.lineTo(-19, 9); x.lineTo(-8, 4); x.closePath(); x.fill();
+      x.restore();
+      var pr = 27 + 4*Math.sin(t/150 + g2);
+      x.strokeStyle = 'rgba(255,96,64,.95)'; x.lineWidth = 2; x.beginPath(); x.arc(th.x, th.y, pr, 0, 6.28); x.stroke();
+      x.beginPath(); x.moveTo(th.x - pr - 7, th.y); x.lineTo(th.x - pr + 5, th.y); x.moveTo(th.x + pr - 5, th.y); x.lineTo(th.x + pr + 7, th.y);
+      x.moveTo(th.x, th.y - pr - 7); x.lineTo(th.x, th.y - pr + 5); x.moveTo(th.x, th.y + pr - 5); x.lineTo(th.x, th.y + pr + 7); x.stroke();
+      if (th.tut && th.held){
+        var gr2 = 46 + 9*Math.sin(t/200);
+        x.strokeStyle = 'rgba(230,189,110,.95)'; x.lineWidth = 3; x.beginPath(); x.arc(th.x, th.y, gr2, 0, 6.28); x.stroke();
+        x.fillStyle = '#e6bd6e'; x.direction = 'rtl'; x.textAlign = 'center'; x.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
+        x.fillText('المسه الآن لتصدّه', th.x, th.y + 92);
+      }
     }
     for (var b2 = G.fx.length - 1; b2 >= 0; b2--){
-      var f = G.fx[b2]; f.a -= .045; if (f.a <= 0){ G.fx.splice(b2, 1); continue; }
-      x.globalAlpha = f.a; x.strokeStyle = f.c; x.lineWidth = 2;
-      if (f.beam){ x.beginPath(); x.moveTo(W/2, H); x.lineTo(f.x, f.y); x.stroke(); }
-      x.beginPath(); x.arc(f.x, f.y, (1 - f.a)*46 + 6, 0, 6.28); x.stroke(); x.globalAlpha = 1;
+      var f = G.fx[b2]; f.a -= f.txt ? .016 : .04; if (f.a <= 0){ G.fx.splice(b2, 1); continue; }
+      x.globalAlpha = Math.min(1, f.a); x.strokeStyle = f.c; x.fillStyle = f.c; x.lineWidth = 2.5;
+      if (f.txt){ x.direction = 'rtl'; x.textAlign = 'center'; x.font = '700 22px "IBM Plex Sans Arabic", sans-serif'; x.fillText(f.txt, f.x, f.y - 34 - (1 - f.a)*46); }
+      else {
+        if (f.beam){ x.beginPath(); x.moveTo(W/2, H); x.lineTo(f.x, f.y); x.stroke(); }
+        x.beginPath(); x.arc(f.x, f.y, (1 - f.a)*64 + 8, 0, 6.28); x.stroke();
+        if (f.beam){ x.globalAlpha = Math.min(1, f.a)*.5; x.beginPath(); x.arc(f.x, f.y, (1 - f.a)*30 + 4, 0, 6.28); x.fill(); }
+      }
+      x.globalAlpha = 1;
     }
     for (var j = 0; j < city.length; j++){
       var b = city[j], top = H - b.h; x.fillStyle = '#05080f'; x.fillRect(b.x, top, b.w, b.h);
@@ -491,51 +530,70 @@ textarea{min-height:112px;resize:vertical}
   window.addEventListener('resize', size); size();
 
   /* احمِ السماء */
-  var gameEl = document.getElementById('game'), hud = document.getElementById('hud');
+  var gameEl = document.getElementById('game'), hud = document.getElementById('hud'), ghint = document.getElementById('ghint');
   var GLEN = 17000;
   function ar(n){ try { return n.toLocaleString('ar-EG'); } catch(_){ return '' + n; } }
   function startGame(){
-    G.on = true; G.t = -3000; G.list = []; G.hit = 0; G.miss = 0; G.next = 0; G.done = false;
-    hud.classList.remove('on'); document.getElementById('gh').textContent = ar(0); document.getElementById('gm').textContent = ar(0);
+    G.on = true; G.phase = 'intro'; G.t = -3800; G.tutT = 0; G.list = []; G.hit = 0; G.miss = 0; G.next = 0; G.done = false;
+    hud.classList.remove('on'); ghint.classList.remove('on');
+    document.getElementById('gh').textContent = ar(0); document.getElementById('gm').textContent = ar(0);
     document.getElementById('gt').style.width = '100%';
   }
+  function intercept(i, auto){
+    var th = G.list.splice(i, 1)[0]; G.hit++; document.getElementById('gh').textContent = ar(G.hit);
+    stars.push(mk(th.x, th.y, true));
+    G.fx.push({x: th.x, y: th.y, a: 1, c: '#e6bd6e', beam: true}); G.fx.push({x: th.x, y: th.y, a: 1, c: '#f5eedf', txt: auto ? 'هكذا يُصدّ' : 'تم الصد'});
+    sfx('hit'); try { if (navigator.vibrate) navigator.vibrate(25); } catch(_){}
+    if (th.tut){ G.phase = 'play'; G.t = 0; G.next = 700; }
+  }
   function stepGame(dt){
-    var was = G.t; G.t += dt;
-    if (G.t < 0) return;
-    if (was < 0){ S[GI].beats.forEach(function(b){ b.classList.remove('on'); b.classList.add('off'); }); hud.classList.add('on'); }
+    var i, th;
+    if (G.phase === 'intro'){
+      G.t += dt; if (G.t < 0) return;
+      S[GI].beats.forEach(function(b){ b.classList.remove('on'); b.classList.add('off'); }); hud.classList.add('on'); ghint.classList.add('on');
+      G.phase = 'tut'; G.tutT = 0;
+      G.list.push({x: W*.5, y: -20, vx: 0, vy: (H*.36 + 20)/1500, gy: H*.86, tut: true, stopY: H*.36});
+      return;
+    }
+    if (G.phase === 'tut'){
+      th = G.list[0]; if (!th) return;
+      if (th.y < th.stopY) th.y += th.vy*dt; else { th.held = true; G.tutT += dt; if (G.tutT > 8000) intercept(0, true); }
+      return;
+    }
+    G.t += dt;
     var k = Math.min(1, G.t / GLEN);
     document.getElementById('gt').style.width = ((1 - k)*100) + '%';
     if (G.t < GLEN && G.t >= G.next){
-      var x0 = W*(.08 + Math.random()*.84), x1 = W*(.1 + Math.random()*.8), T = 3300 - 1500*k, gy = H*.86;
-      G.list.push({x: x0, y: -10, vx: (x1 - x0)/T, vy: (gy + 10)/T, gy: gy});
-      G.next = G.t + 1050 - 700*k;
+      var x0 = W*(.1 + Math.random()*.8), x1 = W*(.12 + Math.random()*.76), T = 4300 - 2100*k, gy = H*.86;
+      G.list.push({x: x0, y: -20, vx: (x1 - x0)/T, vy: (gy + 20)/T, gy: gy});
+      G.next = G.t + 1350 - 850*k;
     }
-    for (var i = G.list.length - 1; i >= 0; i--){
-      var th = G.list[i]; th.x += th.vx*dt; th.y += th.vy*dt;
-      if (th.y >= th.gy){ G.list.splice(i, 1); G.miss++; document.getElementById('gm').textContent = ar(G.miss); G.fx.push({x: th.x, y: th.gy, a: .8, c: '#ff8a6a'}); }
+    for (i = G.list.length - 1; i >= 0; i--){
+      th = G.list[i]; th.x += th.vx*dt; th.y += th.vy*dt;
+      if (th.y >= th.gy){ G.list.splice(i, 1); G.miss++; document.getElementById('gm').textContent = ar(G.miss);
+        G.fx.push({x: th.x, y: th.gy, a: .9, c: '#ff8a6a'}); G.fx.push({x: th.x, y: th.gy, a: 1, c: '#ff8a6a', txt: 'أفلت'}); sfx('miss'); }
     }
     if (G.t >= GLEN && !G.list.length && !G.done) endGame();
   }
   function endGame(){
-    G.done = true; G.on = false; hud.classList.remove('on');
+    G.done = true; G.on = false; hud.classList.remove('on'); ghint.classList.remove('on');
     if (!still){ flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
-    document.getElementById('gscore').textContent = 'اعتراض ' + ar(G.hit) + (G.miss ? '، وأفلت ' + ar(G.miss) : '، ولم يفلت شيء');
+    sfx('impact');
+    document.getElementById('gscore').textContent = 'تم صدّ ' + ar(G.hit) + (G.miss ? '، وأفلت ' + ar(G.miss) : '، ولم يفلت شيء');
     var step = function(i, ms){ setTimeout(function(){ if (cur === GI && G.done) { if (i <= 3) beat(i); else go(GI + 1); } }, ms); };
     step(1, 300); step(2, 3300); step(3, 5900); step(4, 9300);
   }
   gameEl.addEventListener('pointerdown', function(e){
-    if (!G.on || G.t < 0 || paused) return; e.preventDefault();
-    var best = -1, bd = 62*62;
+    if (!G.on || G.phase === 'intro' || paused) return; e.preventDefault();
+    var best = -1, bd = 78*78;
     for (var i = 0; i < G.list.length; i++){ var dx = G.list[i].x - e.clientX, dy = G.list[i].y - e.clientY, d = dx*dx + dy*dy; if (d < bd){ bd = d; best = i; } }
-    if (best < 0) return;
-    var th = G.list.splice(best, 1)[0]; G.hit++; document.getElementById('gh').textContent = ar(G.hit);
-    stars.push(mk(th.x, th.y, true)); G.fx.push({x: th.x, y: th.y, a: 1, c: '#e6bd6e', beam: true});
+    if (best >= 0) intercept(best, false);
   });
 
   /* التحية */
   document.getElementById('salute').addEventListener('click', function(){
     var b = this; if (b.disabled) return; b.disabled = true; b.style.visibility = 'hidden';
-    document.getElementById('saltxt').textContent = 'وصلت التحية.';
+    document.getElementById('saltxt').textContent = 'وصلت التحية.'; sfx('impact');
     if (!still){ flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
     var n = cur; setTimeout(function(){ b.disabled = false; b.style.visibility = ''; if (cur === n) go(n + 1); document.getElementById('saltxt').textContent = 'الآن دورنا.'; }, 1700);
   });
