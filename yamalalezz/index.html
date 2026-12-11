@@ -362,40 +362,62 @@ textarea{min-height:112px;resize:vertical}
   });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) pauseAll(); else if (!paused) resume(); });
 
-  /* الصوت: مسار واحد لكل مشهد، يتبدّل بهدوء */
-  var A = {night: document.getElementById('a-night'), rijal: document.getElementById('a-rijal'), redline: document.getElementById('a-redline'), hamasa: document.getElementById('a-hamasa'), beat: document.getElementById('a-beat'), nasr: document.getElementById('a-nasr')};
-  var vol = {night: 0, rijal: 0, redline: 0, hamasa: 0, beat: 0, nasr: 0}, want = '', muted = false, snd = document.getElementById('snd');
-  function setVol(a, v){ try { a.volume = Math.max(0, Math.min(1, v)); } catch(_){} }
-  function sound(name, at){
-    if (name === want && name !== 'redline') return;
-    want = name;
-    if (!name || !A[name] || !started) return;
-    var a = A[name];
-    try { if (name !== 'night') a.currentTime = at || 0; } catch(_){}
-    if (!paused){ var p = a.play(); if (p && p.catch) p.catch(function(){}); }
-  }
-  function fades(dt){
-    for (var k in A){
-      var goal = (k === want) ? 1 : 0, v = vol[k];
-      if (v === goal) continue;
-      v += Math.max(-dt/1100, Math.min(dt/900, goal - v)); if (Math.abs(goal - v) < .01) v = goal;
-      vol[k] = v; setVol(A[k], v);
-      if (v === 0 && !A[k].paused) A[k].pause();
+  /* الصوت: مسار واحد فقط مسموع في كل لحظة، والانتقال بينها تدرّج حقيقي */
+  var NAMES = ['night','rijal','redline','hamasa','beat','nasr'], A = {}, vol = {}, gains = {}, AC = null;
+  NAMES.forEach(function(k){ A[k] = document.getElementById('a-' + k); vol[k] = 0; });
+  var want = '', muted = false, snd = document.getElementById('snd'), stopT = {};
+  function ramp(k, to, secs){
+    if (AC && gains[k]){
+      var g = gains[k].gain, now = AC.currentTime;
+      try { g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + secs); } catch(_){ g.value = to; }
     }
   }
-  function pauseAll(){ for (var k in A) A[k].pause(); }
-  function resume(){ if (want && A[want] && started && !A[want].ended){ var p = A[want].play(); if (p && p.catch) p.catch(function(){}); } }
+  function sound(name, at){
+    if (!started || !name || !A[name]) { want = name; return; }
+    if (name === want && name !== 'redline'){ if (!paused && A[name].paused && !A[name].ended) safePlay(A[name]); return; }
+    want = name;
+    NAMES.forEach(function(k){
+      clearTimeout(stopT[k]);
+      if (k === name) return;
+      ramp(k, 0, 1.6);
+      stopT[k] = setTimeout(function(){ if (want !== k) A[k].pause(); }, AC ? 1700 : 0);
+    });
+    var a = A[name];
+    try { if (name !== 'night') a.currentTime = at || 0; } catch(_){}
+    ramp(name, 0, 0); ramp(name, 1, 1.8);
+    if (!paused) safePlay(a);
+  }
+  function safePlay(a){ var p = a.play(); if (p && p.catch) p.catch(function(){}); }
+  function fades(dt){
+    if (AC) return;
+    NAMES.forEach(function(k){
+      var goal = (k === want) ? 1 : 0, v = vol[k]; if (v === goal) return;
+      v += Math.max(-dt/1400, Math.min(dt/1400, goal - v)); if (Math.abs(goal - v) < .01) v = goal;
+      vol[k] = v; try { A[k].volume = v; } catch(_){}
+    });
+  }
+  function pauseAll(){ NAMES.forEach(function(k){ A[k].pause(); }); }
+  function resume(){ if (want && A[want] && started && !A[want].ended) safePlay(A[want]); }
   snd.addEventListener('click', function(){
-    muted = !muted; for (var k in A) A[k].muted = muted;
+    muted = !muted; NAMES.forEach(function(k){ A[k].muted = muted; });
     snd.setAttribute('aria-pressed', muted ? 'false' : 'true'); snd.textContent = muted ? 'تشغيل الصوت' : 'كتم الصوت';
   });
   document.getElementById('enter').addEventListener('click', function(){
     if (started) return; started = true;
-    ['rijal','redline','hamasa','beat','nasr'].forEach(function(k){
-      A[k].addEventListener('ended', function(){ if (want === k && !paused){ want = 'night'; var q = A.night.play(); if (q && q.catch) q.catch(function(){}); } });
-      var a = A[k]; a.muted = true; var p = a.play();
-      var done = function(){ a.pause(); try { a.currentTime = 0; } catch(_){} a.muted = muted; };
-      if (p && p.then) p.then(done, function(){ a.muted = muted; }); else done();
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      AC = new Ctx();
+      NAMES.forEach(function(k){ var src = AC.createMediaElementSource(A[k]), g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(AC.destination); gains[k] = g; });
+      if (AC.resume) AC.resume();
+    } catch(_){ AC = null; gains = {}; }
+    NAMES.forEach(function(k){
+      if (k !== 'night'){
+        if (!AC) A[k].muted = true;
+        try { var p = A[k].play(); if (p && p.catch) p.catch(function(){}); } catch(_){}
+        A[k].pause(); try { A[k].currentTime = 0; } catch(_){}
+        if (!AC) A[k].muted = false;
+        A[k].addEventListener('ended', function(){ if (want === k && !paused) sound('night'); });
+      }
     });
     document.body.classList.add('live');
     go(1);
