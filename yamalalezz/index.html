@@ -6,13 +6,14 @@
 <title>سهر الحُماة</title>
 <meta name="claude:search" content="قصة تفاعلية عربية بعنوان سهر الحُماة ضمن المشاركة في حملة يا مال العز. جملة واحدة تظهر في كل لحظة بانتقالات تلقائية وصوت، من الليل إلى الفجر: ما جرى، ومن يحرس الوطن، والقيادة، ثم آية وحديث تُكتب كلماتهما تباعًا. يقف الزائر حارسًا اثنتي عشرة ثانية بضغطة مطوّلة، ويكتب رسالة شكر تتحول إلى بطاقة مصوّرة. سماء كحلية بنجوم ذهبية وصور بالأبيض والأسود.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 /* الفكرة: فيلم قصير يُقرأ. جملة واحدة في وسط الشاشة في كل لحظة، والسماء تنتقل من العتمة إلى الفجر. */
 :root{
   --night:#0b1322; --deep:#111d33; --line:#2a3a58;
   --dawn:#e6bd6e; --paper:#f5eedf; --mist:#a9b8cf; --pledge:#2f9d6a;
-  --display:"Aref Ruqaa","Amiri","Traditional Arabic",serif;
+  --display:"El Messiri","Amiri","Traditional Arabic",serif;
+  --holy:"Amiri","Traditional Arabic",serif;
   --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   color-scheme:dark;
 }
@@ -46,11 +47,12 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .scene{position:fixed;inset:0;z-index:2;padding:56px 24px 100px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;overflow:hidden}
 .scene.on{opacity:1;visibility:visible;transition:opacity 1.4s ease .2s,visibility 0s}
 .beats{display:grid;place-items:center;width:100%;max-width:640px;position:relative;z-index:2}
-.beat{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;filter:blur(14px);transform:translateY(26px) scale(.96);transition:opacity 1.1s ease,filter 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.beat{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;filter:blur(14px);transform:translateY(26px) scale(.96);transition:opacity .7s ease,filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .beat.on{opacity:1;filter:none;transform:none}
+.beat.on button{pointer-events:auto}
 .beat.off{opacity:0;filter:blur(12px);transform:translateY(-30px) scale(1.03)}
 .say1{font-family:var(--display);font-size:clamp(31px,8.4vw,54px);line-height:1.7;text-wrap:balance}
-.key{font-family:var(--display);font-weight:700;font-size:clamp(40px,11vw,74px);line-height:1.55;color:var(--dawn);text-wrap:balance;text-shadow:0 0 34px rgba(230,189,110,.55)}
+.key{font-family:var(--display);font-weight:700;letter-spacing:0;font-size:clamp(38px,10.4vw,72px);line-height:1.55;color:var(--dawn);text-wrap:balance;text-shadow:0 0 34px rgba(230,189,110,.55)}
 .beat.on .key{animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{50%{text-shadow:0 0 60px rgba(230,189,110,.95),0 0 12px rgba(255,240,200,.5)}}
 .sub{font-size:clamp(17px,4.4vw,21px);color:var(--mist);max-width:24em}
@@ -69,34 +71,42 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 <style>
 #gate .big{font-size:clamp(70px,21vw,140px);line-height:1.25}
 #gate .big span{color:var(--dawn);text-shadow:0 0 40px rgba(230,189,110,.5)}
-.eye{font-size:14px;color:var(--mist);max-width:22em}
+.eye{font-size:14px;color:var(--mist);max-width:24em}
+#gate{padding-top:34px;padding-bottom:28px;gap:14px}
+.poster{flex:0 1 auto;min-height:0;max-height:60%;width:auto;max-width:100%;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 0 1px rgba(230,189,110,.35)}
 .enter{border:0;background:var(--dawn);color:var(--night);font-weight:600;font-size:20px;padding:15px 44px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 0 rgba(230,189,110,.55);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 24px rgba(230,189,110,0)}100%{box-shadow:0 0 0 0 rgba(230,189,110,0)}}
 </style>
 <section class="scene on" id="gate" aria-label="البداية">
-  <p class="eye">مشاركة الثانوية الرابعة والثلاثين بعد المئة في حملة «يا مال العز»</p>
-  <h1 class="big">يا مال <span>العز</span></h1>
-  <p class="say1" style="font-size:clamp(24px,6vw,34px)">دقيقتان تغيّران نظرتنا إلى ليلةٍ نِمناها آمنين.</p>
+  <img class="poster" src="official.jpg" alt="التصميم الرسمي لحملة يا مال العز: يا مال العز نردّدها وجنودنا تجسّدها">
+  <p class="say1" style="font-size:clamp(22px,5.6vw,32px)">جرّب أن تحرس سماء الوطن ولو لثوانٍ.</p>
   <button class="enter" id="enter" type="button">ابدأ</button>
-  <p class="eye">التجربة بالصوت. يُفضَّل رفع صوت الجهاز.</p>
+  <p class="eye">مشاركة الثانوية الرابعة والثلاثين بعد المئة. التجربة بالصوت.</p>
 </section>
 
 <section class="scene" data-snd="night" aria-label="السؤال">
   <div class="beats">
-    <div class="beat" data-t="3600"><p class="say1">البارحة نِمنا آمنين.</p></div>
-    <div class="beat" data-t="3800"><p class="say1">أطفأنا الأنوار، وأغمضنا أعيننا.</p></div>
-    <div class="beat" data-t="3400"><p class="say1">ولم يخطر ببالنا سؤالٌ واحد.</p></div>
-    <div class="beat" data-t="5600"><p class="key" data-words="320">مَن الذي بقي ساهرًا لأجلنا؟</p></div>
+    <div class="beat" data-t="2600"><p class="say1">البارحة نِمنا آمنين.</p></div>
+    <div class="beat" data-t="3400"><p class="key" data-words="200">مَن بقي ساهرًا لأجلنا؟</p></div>
   </div>
 </section>
 
-<section class="scene" data-snd="night" aria-label="السماء">
+<style>
+#game{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.hud{position:absolute;top:34px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;opacity:0;transition:opacity .6s;z-index:3}
+.hud.on{opacity:1}
+.hud b{font-family:var(--display);font-size:30px;color:var(--dawn);margin-inline-start:6px}
+.hud .miss b{color:#ff8a6a}
+.hud i{flex:1;height:4px;border-radius:4px;background:rgba(245,238,223,.2);overflow:hidden}
+.hud i u{display:block;height:100%;width:100%;background:var(--dawn)}
+</style>
+<section class="scene" id="game" data-snd="hamasa" aria-label="احمِ السماء">
+  <div class="hud" id="hud"><span>اعتراض<b id="gh">٠</b></span><i><u id="gt"></u></i><span class="miss">أفلت<b id="gm">٠</b></span></div>
   <div class="beats">
-    <div class="beat" data-t="4000"><p class="say1">في تلك الساعة، لم تكن السماء هادئة.</p></div>
-    <div class="beat" data-t="3600" data-fx="shot"><p class="say1">خطرٌ كان في طريقه إلينا.</p></div>
-    <div class="beat" data-t="4200" data-fx="flash"><p class="key">ولم يصل.</p></div>
-    <div class="beat" data-t="5200"><p class="say1">كل نجمة ذهبية تولد الآن في هذه السماء</p><p class="key" style="font-size:clamp(32px,8.6vw,56px)">خطرٌ اعتُرض.</p></div>
-    <div class="beat" data-t="4200"><p class="say1">لم نسمع به، لأن أحدًا كان مستيقظًا.</p></div>
+    <div class="beat"><p class="key" style="font-size:clamp(34px,9.4vw,62px)">السماء الآن مسؤوليتك.</p><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">المس كل خطر قبل أن يصل.</p></div>
+    <div class="beat"><p class="key" id="gscore" style="font-size:clamp(32px,8.8vw,58px)"></p></div>
+    <div class="beat"><p class="say1">هذه ثوانٍ فقط من ليلتهم.</p></div>
+    <div class="beat"><p class="key" style="font-size:clamp(32px,8.8vw,58px)">يعيشونها كل ليلة، والخطأ فيها أرواح.</p></div>
   </div>
 </section>
 
@@ -106,23 +116,22 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .date::before{content:"";width:0;height:2px;background:var(--dawn);transition:width 1.2s ease .5s}
 .date.on::before{width:120px}
 </style>
-<section class="scene" data-snd="night" aria-label="ما الذي جرى">
+<section class="scene" data-snd="beat" aria-label="ما الذي جرى">
   <div class="beats">
-    <div class="beat" data-t="4200"><p class="say1">هذا ليس خيالًا.</p><p class="key" style="font-size:clamp(32px,8.6vw,56px)">هذا ما جرى هذا الشهر.</p></div>
-    <div class="beat date" data-t="5600"><time>٣ ديسمبر</time><p>الدفاع المدني: إصابة أربعة أشخاص بشظايا صاروخ اعتُرض وهو متجه إلى الرياض.</p></div>
-    <div class="beat date" data-t="5200" data-fx="flash"><time>٥ ديسمبر</time><p>التحالف يعلن ردًّا عسكريًّا حازمًا على استهداف المدنيين في المملكة.</p></div>
-    <div class="beat date" data-t="5000" data-fx="shot"><time>٦ ديسمبر</time><p>اعتراض مسيّرتين متجهتين إلى الرياض والمنطقة الجنوبية.</p></div>
-    <div class="beat date" data-t="5000" data-fx="shot"><time>٩ ديسمبر</time><p>التحالف يعلن اعتراض خمسة صواريخ وثلاث مسيّرات.</p></div>
-    <div class="beat" data-t="4600"><p class="say1">خلف كل سطرٍ مما سبق</p><p class="key" style="font-size:clamp(34px,9vw,60px)">رجالٌ لم يناموا.</p></div>
+    <div class="beat" data-t="2600"><p class="key" style="font-size:clamp(32px,8.6vw,56px)">وهذا ما جرى فعلًا هذا الشهر.</p></div>
+    <div class="beat date" data-t="3600"><time>٣ ديسمبر</time><p>شظايا صاروخ اعتُرض في طريقه إلى الرياض تصيب أربعة أشخاص.</p></div>
+    <div class="beat date" data-t="3200" data-fx="flash"><time>٥ ديسمبر</time><p>التحالف يعلن ردًّا عسكريًّا حازمًا.</p></div>
+    <div class="beat date" data-t="3200" data-fx="shot"><time>٦ ديسمبر</time><p>اعتراض مسيّرتين نحو الرياض والجنوب.</p></div>
+    <div class="beat date" data-t="3200" data-fx="shot"><time>٩ ديسمبر</time><p>اعتراض خمسة صواريخ وثلاث مسيّرات.</p></div>
+    <div class="beat" data-t="3000"><p class="key" style="font-size:clamp(34px,9vw,60px)">خلف كل سطر رجالٌ لم يناموا.</p></div>
   </div>
 </section>
 
 <section class="scene" data-snd="rijal" aria-label="من يحرسنا">
   <div class="beats">
-    <div class="beat" data-t="4200"><p class="key" data-words="300" style="font-size:clamp(34px,9.2vw,62px)">مَن وقف بيننا وبين الخطر؟</p></div>
-    <div class="beat" data-t="4200"><h3 class="key">رجال الدفاع الجوي</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">عيونهم على السماء حتى تُغمض عيوننا.</p></div>
-    <div class="beat" data-t="4200"><h3 class="key">المرابطون على الحدود</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">بعيدون عن أهلهم، لنبقى نحن بين أهلنا.</p></div>
-    <div class="beat" data-t="4200"><h3 class="key">رجال الأمن والدفاع المدني</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">أول الواصلين إلى المكان الذي نبتعد عنه.</p></div>
+    <div class="beat" data-t="3200"><h3 class="key">رجال الدفاع الجوي</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">عيونهم على السماء حتى تُغمض عيوننا.</p></div>
+    <div class="beat" data-t="3200"><h3 class="key">المرابطون على الحدود</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">بعيدون عن أهلهم، لنبقى بين أهلنا.</p></div>
+    <div class="beat" data-t="3200"><h3 class="key">رجال الأمن والدفاع المدني</h3><p class="say1" style="font-size:clamp(24px,6.2vw,36px)">أول الواصلين إلى ما نبتعد عنه.</p></div>
   </div>
 </section>
 
@@ -145,15 +154,14 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .crown.on i{width:min(78vw,420px)}
 .royal .say1{text-shadow:0 2px 16px rgba(0,0,0,.9)}
 </style>
-<section class="scene royal" data-snd="rijal" data-at="16.8" aria-label="القيادة">
+<section class="scene royal" data-snd="rijal" data-at="9.8" aria-label="القيادة">
   <img class="bg" src="salute.jpg" alt="">
   <div class="frame" aria-hidden="true"></div>
   <div class="beats">
-    <div class="beat" data-t="3800"><p class="say1">ولهؤلاء الرجال قيادة.</p></div>
-    <div class="beat crown" data-t="5600"><p class="hon">خادم الحرمين الشريفين</p><i></i><p class="name" style="font-size:clamp(34px,9.4vw,62px)">الملك سلمان بن عبدالعزيز آل سعود</p><i></i><p class="rank">حفظه الله</p></div>
-    <div class="beat crown" data-t="7200"><p class="hon">صاحب السمو الملكي</p><i></i><p class="name" data-words="420">الأمير محمد بن سلمان</p><i></i><p class="rank">ولي العهد رئيس مجلس الوزراء، حفظه الله</p></div>
-    <div class="beat" data-t="4200"><p class="say1">قائدٌ يؤدّي التحية لجنوده.</p></div>
-    <div class="beat" data-t="5200" data-fx="flash"><p class="key" data-words="380">ونحن نؤدّيها له.</p></div>
+    <div class="beat crown" data-t="4200"><p class="hon">خادم الحرمين الشريفين</p><i></i><p class="name" style="font-size:clamp(34px,9.4vw,62px)">الملك سلمان بن عبدالعزيز آل سعود</p><i></i><p class="rank">حفظه الله</p></div>
+    <div class="beat crown" data-t="5400"><p class="hon">صاحب السمو الملكي</p><i></i><p class="name" data-words="300">الأمير محمد بن سلمان</p><i></i><p class="rank">ولي العهد رئيس مجلس الوزراء، حفظه الله</p></div>
+    <div class="beat" data-t="3000"><p class="say1">قائدٌ يؤدّي التحية لجنوده.</p></div>
+    <div class="beat" data-t="7000"><p class="key" id="saltxt">الآن دورنا.</p><button class="enter" id="salute" type="button">أدِّ التحية</button></div>
   </div>
 </section>
 
@@ -161,7 +169,7 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 #word{justify-content:flex-start;padding-top:86px}
 #word .bg{object-position:38% 62%;filter:contrast(1.08) brightness(.95)}
 #word::after{background:linear-gradient(180deg,rgba(6,10,21,.9) 0%,rgba(6,10,21,.72) 34%,rgba(6,10,21,.05) 58%,rgba(6,10,21,.1) 80%,#060a15 100%)}
-.quote{font-family:var(--display);font-weight:700;font-size:clamp(34px,9.2vw,62px);line-height:1.75;color:#fff;text-wrap:balance;text-shadow:0 0 36px rgba(230,189,110,.55),0 2px 16px rgba(0,0,0,.9)}
+.quote{font-family:var(--holy);font-weight:700;font-size:clamp(34px,9.2vw,62px);line-height:1.75;color:#fff;text-wrap:balance;text-shadow:0 0 36px rgba(230,189,110,.55),0 2px 16px rgba(0,0,0,.9)}
 .quote .w:nth-last-child(-n+4){color:var(--dawn)}
 .by{font-size:16px;color:var(--dawn)}
 </style>
@@ -169,9 +177,8 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
   <img class="bg" src="among.jpg" alt="">
   <div class="frame" aria-hidden="true"></div>
   <div class="beats">
-    <div class="beat" data-t="2800"><p class="say1">وقال كلمته.</p></div>
-    <div class="beat" data-t="9400"><p class="quote" data-words="520">المحافظة على استقرار الوطن وأمنه وسيادته التي لا نقبل المساس بها</p><p class="by">سمو ولي العهد، ٢٤ نوفمبر ٢٠٢٦</p></div>
-    <div class="beat" data-t="4600"><p class="say1">واعتزّ سموه بالمرابطين وتضحياتهم.</p></div>
+    <div class="beat" data-t="2000"><p class="say1">وقال كلمته.</p></div>
+    <div class="beat" data-t="7200"><p class="quote" data-words="300">المحافظة على استقرار الوطن وأمنه وسيادته التي لا نقبل المساس بها</p><p class="by">سمو ولي العهد، ٢٤ نوفمبر ٢٠٢٦</p></div>
   </div>
 </section>
 
@@ -179,17 +186,16 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .holy{position:relative}
 .holy::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(255,240,200,.34),rgba(230,189,110,.12) 45%,transparent 70%);transition:transform 3.4s ease-out;z-index:-1}
 .holy.on::before{transform:translate(-50%,-50%) scale(64)}
-.ayah{font-family:var(--display);font-weight:700;font-size:clamp(36px,9.8vw,66px);line-height:2;color:#fff;text-wrap:balance;text-shadow:0 0 40px rgba(255,236,190,.6)}
+.ayah{font-family:var(--holy);font-weight:700;font-size:clamp(36px,9.8vw,66px);line-height:2;color:#fff;text-wrap:balance;text-shadow:0 0 40px rgba(255,236,190,.6)}
 .cite{font-size:16px;color:var(--dawn);opacity:0;transition:opacity 1.2s ease}
 .beat.on .cite{opacity:1}
 </style>
 <section class="scene" data-snd="night" aria-label="نعمة الأمن">
   <div class="beats">
-    <div class="beat" data-t="3600"><p class="say1">وقبل الرجال وبعدهم</p></div>
-    <div class="beat" data-t="4400"><p class="key" data-words="340">الأمن نعمةٌ من الله.</p></div>
-    <div class="beat holy" data-t="10500"><p class="ayah" data-words="780">الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ</p><p class="cite" style="transition-delay:6.4s">سورة قريش، الآية ٤</p></div>
-    <div class="beat" data-t="3600"><p class="say1">وللساهرين بشارة.</p></div>
-    <div class="beat holy" data-t="15000"><p class="ayah" data-words="620" style="font-size:clamp(28px,7.4vw,48px)">عَيْنَانِ لَا تَمَسُّهُمَا النَّارُ: عَيْنٌ بَكَتْ مِنْ خَشْيَةِ اللَّهِ، وَعَيْنٌ بَاتَتْ تَحْرُسُ فِي سَبِيلِ اللَّهِ</p><p class="cite" style="transition-delay:11s">رواه الترمذي</p></div>
+    <div class="beat" data-t="3000"><p class="key" data-words="220">والأمن نعمةٌ من الله.</p></div>
+    <div class="beat holy" data-t="7400"><p class="ayah" data-words="480">الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ</p><p class="cite" style="transition-delay:4.2s">سورة قريش، الآية ٤</p></div>
+    <div class="beat" data-t="2200"><p class="say1">وللساهرين بشارة.</p></div>
+    <div class="beat holy" data-t="10500"><p class="ayah" data-words="360" style="font-size:clamp(28px,7.4vw,48px)">عَيْنَانِ لَا تَمَسُّهُمَا النَّارُ: عَيْنٌ بَكَتْ مِنْ خَشْيَةِ اللَّهِ، وَعَيْنٌ بَاتَتْ تَحْرُسُ فِي سَبِيلِ اللَّهِ</p><p class="cite" style="transition-delay:7s">رواه الترمذي</p></div>
   </div>
 </section>
 
@@ -205,7 +211,7 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .say.done{color:var(--dawn);text-shadow:0 0 30px rgba(230,189,110,.6)}
 .h{font-size:clamp(30px,7.8vw,48px);line-height:1.55;color:var(--dawn)}
 </style>
-<section class="scene" id="watch" data-snd="night" aria-label="نوبة الحراسة">
+<section class="scene" id="watch" data-snd="nasr" aria-label="نوبة الحراسة">
   <h2 class="h">الآن قِف مكانه اثنتي عشرة ثانية</h2>
   <p class="sub">ضغطة مطوّلة على الدائرة دون رفع الإصبع.</p>
   <button class="hold" id="hold" type="button" aria-describedby="say">
@@ -233,7 +239,7 @@ textarea{min-height:112px;resize:vertical}
 .cred strong{color:var(--paper);font-family:var(--display);font-size:23px}
 .cred small{font-size:12px;margin-top:8px}
 </style>
-<section class="scene" id="card" data-snd="night" aria-label="رسالتك">
+<section class="scene" id="card" data-snd="nasr" aria-label="رسالتك">
   <h2 class="h">طلع الفجر. الآن دورك.</h2>
   <p>كلمة شكر أو دعاء تتحوّل إلى بطاقة تنشرها.</p>
   <div class="row" role="group" aria-label="إلى مَن">
@@ -242,7 +248,7 @@ textarea{min-height:112px;resize:vertical}
     <button class="chip" type="button" data-to="أُسر المرابطين" aria-pressed="false">أُسر المرابطين</button>
   </div>
   <div><label for="msg">الرسالة</label>
-    <textarea id="msg" maxlength="170">اللهم احفظ جنودنا، وثبّت أقدامهم، وردّهم إلى أهلهم سالمين غانمين، وأدِم على وطننا أمنه وأمانه.</textarea></div>
+    <textarea id="msg" maxlength="170">اللهم احفظ جنودنا وانصرهم، وثبّت أقدامهم، وردّهم إلى أهلهم سالمين غانمين، وأدِم على وطننا أمنه وعزّه.</textarea></div>
   <div><label for="who">الاسم أو المدينة، إن رغبت</label>
     <input id="who" maxlength="30" autocomplete="off"></div>
   <div><button class="make" id="make" type="button">اصنع البطاقة</button></div>
@@ -274,6 +280,9 @@ textarea{min-height:112px;resize:vertical}
 <audio id="a-night" src="night.mp3" loop preload="auto"></audio>
 <audio id="a-rijal" src="rijal.mp3" preload="auto"></audio>
 <audio id="a-redline" src="redline.mp3" preload="auto"></audio>
+<audio id="a-hamasa" src="hamasa.mp3" preload="auto"></audio>
+<audio id="a-beat" src="beat.mp3" preload="auto"></audio>
+<audio id="a-nasr" src="nasr.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -283,7 +292,7 @@ textarea{min-height:112px;resize:vertical}
   [].forEach.call(document.querySelectorAll('[data-words]'), function(el){
     var step = +el.getAttribute('data-words') || 300, words = el.textContent.trim().split(/\s+/);
     el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map(function(w, i){ return '<span class="w" aria-hidden="true" style="transition-delay:' + (500 + i*step) + 'ms">' + w + '</span>'; }).join(' ');
+    el.innerHTML = words.map(function(w, i){ return '<span class="w" aria-hidden="true" style="transition-delay:' + (300 + i*step) + 'ms">' + w + '</span>'; }).join(' ');
   });
 
   var S = [].map.call(document.querySelectorAll('.scene'), function(el){
@@ -291,6 +300,7 @@ textarea{min-height:112px;resize:vertical}
     beats.forEach(function(b){ total += +b.getAttribute('data-t'); });
     return {el: el, beats: beats, total: total, snd: el.getAttribute('data-snd') || '', at: +el.getAttribute('data-at') || 0};
   });
+  var GI = 2, G = {on: false, t: 0, list: [], fx: [], hit: 0, miss: 0, next: 0, done: false};
   var LAST = S.length - 1, cur = 0, bi = 0, bEl = 0, sEl = 0, lastT = 0, paused = false, dawnK = 0, started = false;
 
   var bars = document.getElementById('bars'), fills = [];
@@ -313,6 +323,7 @@ textarea{min-height:112px;resize:vertical}
     fills.forEach(function(b, n){ b.style.width = n < cur - 1 ? '100%' : '0'; });
     dawnK = (cur - 1) / (LAST - 1);
     document.getElementById('dawn').style.opacity = Math.max(0, (dawnK - .5) / .5).toFixed(2);
+    if (cur === GI) startGame(); else G.on = false;
     if (S[cur].beats.length) setTimeout(function(n){ return function(){ if (cur === n && bi === 0) beat(0); }; }(cur), 60), bi = 0, bEl = -700;
     sound(S[cur].snd, S[cur].at);
     label();
@@ -326,6 +337,7 @@ textarea{min-height:112px;resize:vertical}
       var need = +sc.beats[bi].getAttribute('data-t');
       if (bEl >= need){ if (bi < sc.beats.length - 1) beat(bi + 1); else go(cur + 1); }
     }
+    if (started && !paused && cur === GI && G.on && !document.hidden) stepGame(dt);
     fades(dt); draw(t);
     requestAnimationFrame(loop);
   }
@@ -339,8 +351,8 @@ textarea{min-height:112px;resize:vertical}
   document.addEventListener('visibilitychange', function(){ if (document.hidden) pauseAll(); else if (!paused) resume(); });
 
   /* الصوت: مسار واحد لكل مشهد، يتبدّل بهدوء */
-  var A = {night: document.getElementById('a-night'), rijal: document.getElementById('a-rijal'), redline: document.getElementById('a-redline')};
-  var vol = {night: 0, rijal: 0, redline: 0}, want = '', muted = false, snd = document.getElementById('snd');
+  var A = {night: document.getElementById('a-night'), rijal: document.getElementById('a-rijal'), redline: document.getElementById('a-redline'), hamasa: document.getElementById('a-hamasa'), beat: document.getElementById('a-beat'), nasr: document.getElementById('a-nasr')};
+  var vol = {night: 0, rijal: 0, redline: 0, hamasa: 0, beat: 0, nasr: 0}, want = '', muted = false, snd = document.getElementById('snd');
   function setVol(a, v){ try { a.volume = Math.max(0, Math.min(1, v)); } catch(_){} }
   function sound(name, at){
     if (name === want && name !== 'redline') return;
@@ -367,7 +379,8 @@ textarea{min-height:112px;resize:vertical}
   });
   document.getElementById('enter').addEventListener('click', function(){
     if (started) return; started = true;
-    ['rijal','redline'].forEach(function(k){
+    ['rijal','redline','hamasa','beat','nasr'].forEach(function(k){
+      A[k].addEventListener('ended', function(){ if (want === k && !paused){ want = 'night'; var q = A.night.play(); if (q && q.catch) q.catch(function(){}); } });
       var a = A[k]; a.muted = true; var p = a.play();
       var done = function(){ a.pause(); try { a.currentTime = 0; } catch(_){} a.muted = muted; };
       if (p && p.then) p.then(done, function(){ a.muted = muted; }); else done();
@@ -412,7 +425,29 @@ textarea{min-height:112px;resize:vertical}
       x.beginPath(); x.moveTo(sh.bx, sh.by); x.lineTo(sh.bx + (sh.mx-sh.bx)*k, sh.by + (sh.my-sh.by)*k); x.stroke();
       if (k >= 1){ stars.push(mk(sh.mx, sh.my, true)); if (stars.length > 440) stars.shift(); shots.splice(n, 1); last = t; }
     }
-    if (started && !paused && !royal && cur >= 2 && cur <= 4 && !shots.length && t - last > 4200) fire(false);
+    if (started && !paused && !royal && cur >= 3 && cur <= 4 && !shots.length && t - last > 4200) fire(false);
+    if (!royal && !still){
+      for (var bm = 0; bm < 2; bm++){
+        var ox = W*(bm ? .82 : .18), ang = -Math.PI/2 + Math.sin(t/4200 + bm*2.1)*.55, L = H*.95;
+        var gb = x.createLinearGradient(ox, H, ox + Math.cos(ang)*L, H + Math.sin(ang)*L);
+        gb.addColorStop(0, 'rgba(223,231,245,' + (.13*fade) + ')'); gb.addColorStop(1, 'rgba(223,231,245,0)');
+        x.fillStyle = gb; x.beginPath(); x.moveTo(ox, H);
+        x.lineTo(ox + Math.cos(ang-.05)*L, H + Math.sin(ang-.05)*L); x.lineTo(ox + Math.cos(ang+.05)*L, H + Math.sin(ang+.05)*L); x.closePath(); x.fill();
+      }
+    }
+    for (var g2 = G.list.length - 1; g2 >= 0; g2--){
+      var th = G.list[g2];
+      x.strokeStyle = 'rgba(255,120,80,.75)'; x.lineWidth = 2.2;
+      x.beginPath(); x.moveTo(th.x - th.vx*220, th.y - th.vy*220); x.lineTo(th.x, th.y); x.stroke();
+      x.globalAlpha = .35; x.fillStyle = '#ff7a50'; x.beginPath(); x.arc(th.x, th.y, 13, 0, 6.28); x.fill();
+      x.globalAlpha = 1; x.fillStyle = '#ffe3d2'; x.beginPath(); x.arc(th.x, th.y, 5, 0, 6.28); x.fill();
+    }
+    for (var b2 = G.fx.length - 1; b2 >= 0; b2--){
+      var f = G.fx[b2]; f.a -= .045; if (f.a <= 0){ G.fx.splice(b2, 1); continue; }
+      x.globalAlpha = f.a; x.strokeStyle = f.c; x.lineWidth = 2;
+      if (f.beam){ x.beginPath(); x.moveTo(W/2, H); x.lineTo(f.x, f.y); x.stroke(); }
+      x.beginPath(); x.arc(f.x, f.y, (1 - f.a)*46 + 6, 0, 6.28); x.stroke(); x.globalAlpha = 1;
+    }
     for (var j = 0; j < city.length; j++){
       var b = city[j], top = H - b.h; x.fillStyle = '#05080f'; x.fillRect(b.x, top, b.w, b.h);
       for (var q = 0; q < b.win.length; q++){ var wn = b.win[q]; if (!wn[2]) continue; x.globalAlpha = .55 * fade + .1; x.fillStyle = '#e6bd6e'; x.fillRect(b.x + wn[0], top + wn[1], 2, 3); }
@@ -420,6 +455,56 @@ textarea{min-height:112px;resize:vertical}
     }
   }
   window.addEventListener('resize', size); size();
+
+  /* احمِ السماء */
+  var gameEl = document.getElementById('game'), hud = document.getElementById('hud');
+  var GLEN = 17000;
+  function ar(n){ try { return n.toLocaleString('ar-EG'); } catch(_){ return '' + n; } }
+  function startGame(){
+    G.on = true; G.t = -3000; G.list = []; G.hit = 0; G.miss = 0; G.next = 0; G.done = false;
+    hud.classList.remove('on'); document.getElementById('gh').textContent = ar(0); document.getElementById('gm').textContent = ar(0);
+    document.getElementById('gt').style.width = '100%';
+  }
+  function stepGame(dt){
+    var was = G.t; G.t += dt;
+    if (G.t < 0) return;
+    if (was < 0){ S[GI].beats.forEach(function(b){ b.classList.remove('on'); b.classList.add('off'); }); hud.classList.add('on'); }
+    var k = Math.min(1, G.t / GLEN);
+    document.getElementById('gt').style.width = ((1 - k)*100) + '%';
+    if (G.t < GLEN && G.t >= G.next){
+      var x0 = W*(.08 + Math.random()*.84), x1 = W*(.1 + Math.random()*.8), T = 3300 - 1500*k, gy = H*.86;
+      G.list.push({x: x0, y: -10, vx: (x1 - x0)/T, vy: (gy + 10)/T, gy: gy});
+      G.next = G.t + 1050 - 700*k;
+    }
+    for (var i = G.list.length - 1; i >= 0; i--){
+      var th = G.list[i]; th.x += th.vx*dt; th.y += th.vy*dt;
+      if (th.y >= th.gy){ G.list.splice(i, 1); G.miss++; document.getElementById('gm').textContent = ar(G.miss); G.fx.push({x: th.x, y: th.gy, a: .8, c: '#ff8a6a'}); }
+    }
+    if (G.t >= GLEN && !G.list.length && !G.done) endGame();
+  }
+  function endGame(){
+    G.done = true; G.on = false; hud.classList.remove('on');
+    if (!still){ flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+    document.getElementById('gscore').textContent = 'اعتراض ' + ar(G.hit) + (G.miss ? '، وأفلت ' + ar(G.miss) : '، ولم يفلت شيء');
+    var step = function(i, ms){ setTimeout(function(){ if (cur === GI && G.done) { if (i <= 3) beat(i); else go(GI + 1); } }, ms); };
+    step(1, 300); step(2, 3300); step(3, 5900); step(4, 9300);
+  }
+  gameEl.addEventListener('pointerdown', function(e){
+    if (!G.on || G.t < 0 || paused) return; e.preventDefault();
+    var best = -1, bd = 62*62;
+    for (var i = 0; i < G.list.length; i++){ var dx = G.list[i].x - e.clientX, dy = G.list[i].y - e.clientY, d = dx*dx + dy*dy; if (d < bd){ bd = d; best = i; } }
+    if (best < 0) return;
+    var th = G.list.splice(best, 1)[0]; G.hit++; document.getElementById('gh').textContent = ar(G.hit);
+    stars.push(mk(th.x, th.y, true)); G.fx.push({x: th.x, y: th.y, a: 1, c: '#e6bd6e', beam: true});
+  });
+
+  /* التحية */
+  document.getElementById('salute').addEventListener('click', function(){
+    var b = this; if (b.disabled) return; b.disabled = true; b.style.visibility = 'hidden';
+    document.getElementById('saltxt').textContent = 'وصلت التحية.';
+    if (!still){ flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+    var n = cur; setTimeout(function(){ b.disabled = false; b.style.visibility = ''; if (cur === n) go(n + 1); document.getElementById('saltxt').textContent = 'الآن دورنا.'; }, 1700);
+  });
 
   /* نوبة الحراسة */
   var hold = document.getElementById('hold'), ring = document.getElementById('ring'), say = document.getElementById('say'), lbl = document.getElementById('lbl');
@@ -473,12 +558,12 @@ textarea{min-height:112px;resize:vertical}
     g.globalAlpha = 1; g.fillStyle = '#05080f'; var px = 0;
     while (px < 1080){ var w = 30 + Math.random()*60, h = 26 + Math.random()*70; g.fillRect(px, 1350 - h, w, h); px += w + 2; }
     g.direction = 'rtl'; g.textAlign = 'center';
-    g.fillStyle = '#f5eedf'; g.font = '700 150px "Aref Ruqaa", serif'; g.fillText('يا مال العز', 540, 250);
+    g.fillStyle = '#f5eedf'; g.font = '700 150px "El Messiri", serif'; g.fillText('يا مال العز', 540, 250);
     g.fillStyle = '#e6bd6e'; g.fillRect(470, 300, 140, 4);
     g.font = '600 44px "IBM Plex Sans Arabic", sans-serif'; g.fillText('إلى ' + to, 540, 400);
-    g.fillStyle = '#f5eedf'; g.font = '700 62px "Aref Ruqaa", serif';
+    g.fillStyle = '#f5eedf'; g.font = '700 62px "El Messiri", serif';
     var lines = wrap(g, msg, 880), lh = 108;
-    if (lines.length > 6){ g.font = '700 50px "Aref Ruqaa", serif'; lines = wrap(g, msg, 900); lh = 88; }
+    if (lines.length > 6){ g.font = '700 50px "El Messiri", serif'; lines = wrap(g, msg, 900); lh = 88; }
     var y = 690 - (lines.length-1)*lh/2;
     lines.forEach(function(l, n){ g.fillText(l, 540, y + n*lh); });
     if (who){ g.fillStyle = '#e6bd6e'; g.font = '400 40px "IBM Plex Sans Arabic", sans-serif'; g.fillText(who, 540, y + lines.length*lh + 20); }
@@ -491,7 +576,7 @@ textarea{min-height:112px;resize:vertical}
   }
   document.getElementById('make').addEventListener('click', function(){
     if (document.fonts && document.fonts.load){
-      Promise.all([document.fonts.load('700 62px "Aref Ruqaa"'), document.fonts.load('600 44px "IBM Plex Sans Arabic"')]).then(build, build);
+      Promise.all([document.fonts.load('700 62px "El Messiri"'), document.fonts.load('600 44px "IBM Plex Sans Arabic"')]).then(build, build);
     } else build();
   });
   document.getElementById('copy').addEventListener('click', function(){
