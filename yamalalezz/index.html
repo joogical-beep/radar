@@ -154,11 +154,19 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 .crown.on i{width:min(78vw,420px)}
 .royal .say1{text-shadow:0 2px 16px rgba(0,0,0,.9)}
 </style>
-<section class="scene royal" data-snd="rijal" data-at="9.8" aria-label="القيادة">
+<section class="scene royal" id="king" data-snd="rijal" data-at="9.8" aria-label="خادم الحرمين الشريفين">
+  <img class="bg" src="king.jpg" alt="">
+  <div class="frame" aria-hidden="true"></div>
+  <div class="beats">
+    <div class="beat crown" data-t="4800"><p class="hon">خادم الحرمين الشريفين</p><i></i><p class="name" style="font-size:clamp(34px,9.4vw,62px)">الملك سلمان بن عبدالعزيز آل سعود</p><i></i><p class="rank">حفظه الله</p></div>
+    <div class="beat holy" data-t="6400"><p class="ayah" data-words="420" style="font-size:clamp(32px,8.6vw,56px)">رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا</p><p class="cite" style="transition-delay:2.6s">سورة البقرة، الآية ١٢٦</p></div>
+  </div>
+</section>
+
+<section class="scene royal" data-snd="rijal" data-at="21" aria-label="ولي العهد">
   <img class="bg" src="salute.jpg" alt="">
   <div class="frame" aria-hidden="true"></div>
   <div class="beats">
-    <div class="beat crown" data-t="4200"><p class="hon">خادم الحرمين الشريفين</p><i></i><p class="name" style="font-size:clamp(34px,9.4vw,62px)">الملك سلمان بن عبدالعزيز آل سعود</p><i></i><p class="rank">حفظه الله</p></div>
     <div class="beat crown" data-t="5400"><p class="hon">صاحب السمو الملكي</p><i></i><p class="name" data-words="300">الأمير محمد بن سلمان</p><i></i><p class="rank">ولي العهد رئيس مجلس الوزراء، حفظه الله</p></div>
     <div class="beat" data-t="3000"><p class="say1">قائدٌ يؤدّي التحية لجنوده.</p></div>
     <div class="beat" data-t="7000"><p class="key" id="saltxt">الآن دورنا.</p><button class="enter" id="salute" type="button">أدِّ التحية</button></div>
@@ -167,6 +175,8 @@ body.live .bars,body.live .ctl{opacity:1;pointer-events:auto}
 
 <style>
 #word{justify-content:flex-start;padding-top:86px}
+#king .bg{object-position:28% 15%}
+.royal .ayah{text-shadow:0 0 36px rgba(255,236,190,.6),0 2px 16px rgba(0,0,0,.95)}
 #word .bg{object-position:38% 62%;filter:contrast(1.08) brightness(.95)}
 #word::after{background:linear-gradient(180deg,rgba(6,10,21,.9) 0%,rgba(6,10,21,.72) 34%,rgba(6,10,21,.05) 58%,rgba(6,10,21,.1) 80%,#060a15 100%)}
 .quote{font-family:var(--holy);font-weight:700;font-size:clamp(34px,9.2vw,62px);line-height:1.75;color:#fff;text-wrap:balance;text-shadow:0 0 36px rgba(230,189,110,.55),0 2px 16px rgba(0,0,0,.9)}
@@ -236,6 +246,7 @@ textarea{min-height:112px;resize:vertical}
 .out img{max-width:100%;width:340px;border-radius:16px;border:1px solid var(--line)}
 .out a,.copy{color:var(--night);background:var(--paper);border:0;border-radius:999px;padding:9px 20px;font-size:16px;text-decoration:none;cursor:pointer}
 .cred{margin-top:18px;padding:18px 16px;border-radius:16px;background:rgba(6,10,21,.72);display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mist)}
+.cred .sign{width:150px;max-width:60%;align-self:center;margin:4px 0 6px}
 .cred strong{color:var(--paper);font-family:var(--display);font-size:23px}
 .cred small{font-size:12px;margin-top:8px}
 </style>
@@ -264,6 +275,7 @@ textarea{min-height:112px;resize:vertical}
     <strong>الثانوية الرابعة والثلاثون بعد المئة</strong>
     <span>إدارة تعليم الرياض</span>
     <span>إعداد: المعلمة الجوهرة رازن</span>
+    <img class="sign" src="sign.png" alt="توقيع المعلمة">
     <span>إشراف مديرة المدرسة: الأستاذة سلطانة الدويش</span>
     <span>مشاركة في حملة «يا مال العز» التي أطلقها برنامج «اعتزاز».</span>
     <small>الأحداث من البيانات المعلنة للدفاع المدني وقوات التحالف كما نقلتها وسائل الإعلام، ديسمبر ٢٠٢٦. وكلمة سمو ولي العهد بمناسبة إقرار ميزانية ٢٠٢٧.</small>
