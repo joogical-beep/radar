@@ -74,7 +74,7 @@ button{font-family:var(--body);cursor:pointer}
 .fivefour span{display:block;font-family:var(--head);font-size:1.4rem;color:var(--moon)}
 
 /* ---------- projector ---------- */
-.proj{height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3.2vw}
+.proj{height:100vh;display:grid;grid-template-rows:auto 1fr auto auto;padding:2.2vh 3.2vw}
 .proj .top{display:flex;justify-content:space-between;align-items:center}
 .proj .top .brand{font-size:2.2vw}
 .joinpill{display:flex;align-items:center;gap:1vw;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.6vh 1.4vw;font-size:1.5vw}
@@ -135,6 +135,36 @@ button{font-family:var(--body);cursor:pointer}
 .dial{width:34vh;height:34vh;margin:3vh auto;border-radius:50%;border:2px solid var(--line);position:relative;background:conic-gradient(rgba(242,182,109,.55) 0 25%,transparent 25%)}
 .dial::after{content:"١٥ دقيقة";position:absolute;inset:18%;border-radius:50%;background:var(--night);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:3.2vw;color:var(--glow)}
 
+.learn{background:linear-gradient(160deg,#20284f,#161b3a);border:1px solid rgba(242,182,109,.3);border-radius:20px;padding:16px 18px;margin:6px 0 4px}
+.learn b{display:block;color:var(--glow);font-family:var(--head);font-size:1.1rem;margin-bottom:4px}
+.learn p{color:#e6dfcf;font-size:1rem}
+.ex{display:flex;flex-direction:column;gap:6px;text-align:center}
+.harsh2{background:rgba(228,140,150,.1);border:1px solid rgba(228,140,150,.35);border-radius:16px;padding:10px;color:#f2c2c8}
+.soft2{background:rgba(143,196,176,.1);border:1px solid rgba(143,196,176,.4);border-radius:16px;padding:10px;color:#cfe9df}
+.ex .arr{color:var(--glow)}
+.quiz{display:flex;flex-direction:column;gap:8px}
+.qopt{text-align:right;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--moon);border-radius:16px;padding:.8em 1em;font-size:1rem}
+.qopt.right{border-color:#8fc4b0;background:rgba(143,196,176,.18)}
+.qopt.wrong{border-color:var(--rose);background:rgba(228,140,150,.14)}
+.qfb{min-height:1.4em;margin-top:8px;color:#cfe9df;font-size:.95rem}
+.pbreath{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0}
+.porb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1d6,var(--glow) 40%,var(--glow2) 75%,#7a3d2a);box-shadow:0 0 50px rgba(242,182,109,.45);transform:scale(.6)}
+.porb.run{animation:breath46 10s ease-in-out infinite}
+.plabel{font-family:var(--head);font-size:1.8rem}
+.taskbar{display:flex;align-items:center;justify-content:center;gap:1vw;margin:0 auto 1.6vh;padding:1.2vh 2.2vw;border-radius:999px;background:rgba(242,182,109,.12);border:1px solid rgba(242,182,109,.45);color:#ffe2bb;font-size:1.9vw;max-width:80vw}
+.taskbar svg{width:2.2vw;height:2.2vw;stroke:var(--glow);fill:none;stroke-width:1.8;flex:0 0 auto}
+.demo{max-width:70vw;margin:3vh auto 0;display:flex;flex-direction:column;gap:1.6vh;text-align:right}
+.demo .row{display:grid;grid-template-columns:16vw 1fr;gap:1.6vw;align-items:center;opacity:.15;transition:opacity .6s}
+.demo .row.on{opacity:1}
+.demo .row b{font-family:var(--head);color:var(--glow);font-size:1.7vw}
+.demo .row span{font-size:2.1vw}
+.meter{height:2.2vh;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--glow2),var(--glow));transition:width 1.4s ease}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;max-width:82vw;margin:4vh auto 0;text-align:right}
+.three div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:1.6vw;padding:2.4vh 1.8vw;opacity:0;animation:pop .6s ease forwards}
+.three b{display:block;font-family:var(--head);color:var(--glow);font-size:3vw;line-height:1;margin-bottom:1vh}
+.three h3{font-size:2vw;margin-bottom:.6vh}
+.three p{font-size:1.5vw;color:var(--mist)}
 @keyframes fadein{to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(3vh)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(2vh) scale(.97)}to{opacity:1;transform:none}}
@@ -216,6 +246,9 @@ button{font-family:var(--body);cursor:pointer}
   .senses{gap:6px;max-width:100%}.senses div{padding:14px 2px;border-radius:14px}
   .senses b{font-size:2.2rem}.senses span{font-size:.8rem}
   .dial{width:52vw;height:52vw}.dial::after{font-size:1.5rem}
+  .taskbar{font-size:1rem;max-width:100%;padding:8px 14px;border-radius:18px}.taskbar svg{width:20px;height:20px}
+  .demo{max-width:100%}.demo .row{grid-template-columns:28vw 1fr}.demo .row b{font-size:.95rem}.demo .row span{font-size:1.05rem}
+  .three{grid-template-columns:1fr;gap:10px;max-width:100%}.three div{padding:14px;border-radius:16px}.three b{font-size:1.6rem}.three h3{font-size:1.15rem}.three p{font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
@@ -248,69 +281,73 @@ function qr(el,text,size){ try{ new QRCode(el,{text,width:size,height:size,color
 /* ============ المحتوى: المراحل ============ */
 const STAGES = [
  {id:'welcome', min:3, name:'مساحتك الآمنة',
-  say:['أهلًا فيكن… اليوم لقاء توعوي لنا كلنا، نتعلم فيه مهارات بسيطة نتعامل فيها مع ضغط الدراسة والاختبارات والحياة اليومية.',
-       'ما فيه درجات، ولا صح وغلط، ولا أحد مطلوب منه يتكلم عن نفسه. كل المشاركة اختيارية.',
-       'ادخلن من جوالاتكن بالكود اللي على الشاشة، واكتبن أي اسم مستعار تحبينه.',
-       'أول سؤال بسيط: كم مستوى التوتر عندك الحين من ٠ لـ ١٠؟ أول رقم يجي في بالك.'],
-  short:'اكتفي بالدخول وسؤال التوتر، وابدئي مباشرة.',
-  fields:[{k:'mood_before',type:'scale',min:0,max:10,t:'كم مستوى التوتر عندك الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
+  task:'ادخلي بالكود واسم مستعار، وحددي رقم توترك',
+  say:['رحبي بهن، وخليهن يدخلن من الجوال. الشاشة تشرح كل شي.'],
+  short:'ابدئي أول ما يدخل أغلبهن.',
+  fields:[{type:'learn',t:'وش بنسوي اليوم؟',b:'بنتعلم ٥ مهارات بسيطة نتعامل فيها مع التوتر: قبل الاختبار، وقبل العرض، ومع ضغط الدراسة. كل خطوة فيها نشاط قصير في جوالك، وكل المشاركة اختيارية.'},
+          {k:'mood_before',type:'scale',min:0,max:10,t:'كم مستوى التوتر عندك الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
  {id:'alarm', min:7, name:'جهاز الإنذار',
-  say:['كلنا نتوتر: قبل اختبار، قبل عرض أمام الفصل، أو قبل موقف جديد. هذا شعور طبيعي يمر فيه كل إنسان.',
-       'تخيلن جهاز إنذار حريق يصفّر كل ما أحد ولّع شمعة. الجهاز مو خربان… بس حساس زيادة. القلق أحيانًا يشتغل بنفس الطريقة.',
-       'شوفن الدائرة: فكرة مخيفة، بعدها الجسم ينذر بقلب يدق ومعدة تنقبض، بعدها نتجنب الموقف، فنرتاح لحظة… والقلق يتعلم إن التجنب هو الحل، ويكبر.',
-       'اليوم بنتعلم كيف نكسر هذي الدائرة. وش أكثر المواقف اللي تسبب توتر للطالبات بشكل عام؟ اختارن من الجوال.'],
-  short:'اشرحي الدائرة بجملتين واتركي سؤال المواقف فقط.',
-  fields:[{k:'body',type:'chips',t:'وش المواقف اللي تسبب توتر للطالبات عادة؟',hint:'اختاري كل اللي تشوفينه',opts:['الاختبارات','العرض أمام الفصل','الواجبات المتراكمة','التوقعات العالية','المقارنة بالآخرين','المواقف الجديدة']}]},
+  task:'جاوبي على سؤالين، واختاري المواقف اللي توتر الطالبات',
+  say:['خليهن يقرأن الدائرة على الشاشة ويحللن السؤالين في الجوال، وبعدها اسأليهن: مين جاوبت «يزيد»؟ ليش؟'],
+  short:'السؤال الأول فقط.',
+  fields:[{type:'learn',t:'الفكرة ببساطة',b:'التوتر مثل جهاز إنذار يحمينا. بس أحيانًا يصفّر بدون خطر حقيقي. ولما نهرب من الموقف نرتاح شوي، لكن الإنذار يصير أقوى المرة الجاية.'},
+          {k:'q_avoid',type:'quiz',t:'طالبة خايفة من العرض أمام الفصل، فقررت تغيب يوم العرض. وش يصير لتوترها المرة الجاية؟',opts:['يخف','يزيد','ما يتغير'],ok:1,yes:'صح. الهروب يريح لحظة، بس يعلّم الإنذار إن الموقف خطير فعلًا.',no:'فكري مرة ثانية: الهروب يريح لحظة، بس وش يتعلم الإنذار منه؟'},
+          {k:'q_face',type:'quiz',t:'وش أفضل خطوة تساعدها؟',opts:['تتجنب أي عرض بعدين','تتدرب قدام صديقتها، وتعرض ولو كانت متوترة'],ok:1,yes:'بالضبط. المواجهة خطوة خطوة تهدّي الإنذار.',no:'التجنب يكبّر التوتر. جربي الخيار الثاني.'},
+          {k:'body',type:'chips',t:'وش المواقف اللي تسبب توتر للطالبات عادة؟',hint:'اختاري كل اللي تشوفينه',opts:['الاختبارات','العرض أمام الفصل','الواجبات المتراكمة','التوقعات العالية','المقارنة بالآخرين','المواقف الجديدة']}]},
  {id:'calm', min:8, name:'نهدّي الجسم',
-  say:['أول مهارة: نهدّي الجسم. الجسم الهادئ يفكر أوضح.',
-       'اتبعن الدائرة على الشاشة: لما تكبر خذن شهيق من الأنف أربع ثواني، ولما تصغر طلعن الزفير من الفم ست ثواني. الزفير الأطول يقول للجسم: أنا بأمان.',
-       'بعد خمس دورات ننتقل للعضلات: شدّي يدينك قبضة قوية… خمس ثواني… وارخيها. حسّي بالفرق. بعدها الكتفين لفوق عند الأذنين… وارخي. بعدها الوجه… وارخي.',
-       'الحين قيمي مستوى التوتر مرة ثانية في الجوال.'],
-  short:'ثلاث دورات تنفس فقط، والعضلات يدين وكتفين.',
-  fields:[{k:'mood_breath',type:'scale',min:0,max:10,t:'كم مستوى التوتر بعد التنفس والاسترخاء؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
+  task:'اضغطي «ابدئي» واتبعي الدائرة في جوالك أو على الشاشة',
+  say:['اتركي الدائرة تشتغل، وتنفسي معهن. بعدها بدّلي للعضلات من الزر اللي فوق.'],
+  short:'ثلاث دورات تنفس فقط.',
+  fields:[{type:'learn',t:'ليش التنفس؟',b:'لما يطول الزفير أكثر من الشهيق، يفهم الجسم إنه بأمان ويهدأ القلب. شهيق ٤ ثواني، وزفير ٦ ثواني.'},
+          {k:'breaths',type:'breath',t:'تمرين التنفس ٤‑٦'},
+          {k:'mood_breath',type:'scale',min:0,max:10,t:'كم مستوى التوتر الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'}]},
  {id:'thought', min:12, name:'اصطياد الفكرة',
-  say:['ثاني مهارة: نفحص أفكارنا. أحيانًا نصدق أفكار كأنها حقيقة، وهي مجرد احتمال.',
-       'خلونا ناخذ مثال يعرفه الكل: طالبة قبل الاختبار تقول لنفسها «أكيد بأرسب».',
-       'كم ممكن تصدق هالفكرة من ١٠٠؟ وش الدليل معها؟ ووش الدليل ضدها؟',
-       'وأهم سؤال: لو صديقتك قالت لك هالفكرة، وش بتقولين لها؟',
-       'الحين نرجع نقيم الفكرة… شفتن كيف نزلت؟ هذي مهارة تستخدمنها في أي موقف.'],
-  short:'اكتفي بسؤال الدليل ضدها وسؤال الصديقة.',
-  fields:[{k:'thought',type:'text',t:'فكرة شائعة توتر الطالبات',hint:'مثال: «أكيد بأرسب» (اختياري)'},
-          {k:'belief_before',type:'scale',min:0,max:100,step:5,t:'كم ممكن تصدقها الطالبة؟',lo:'أبدًا',hi:'١٠٠٪'},
-          {k:'ev_against',type:'text',t:'وش الدليل اللي ينفيها؟',hint:'مرات عدّت على خير، أشياء نجحت فيها، احتمالات ثانية (اختياري)'},
-          {k:'friend',type:'text',t:'لو صديقتك قالتها لك، وش بتقولين لها؟',hint:'اختياري'},
-          {k:'belief_after',type:'scale',min:0,max:100,step:5,t:'بعد التفكير… كم تصدقها الحين؟',lo:'أبدًا',hi:'١٠٠٪'}]},
+  task:'اختاري فكرة، وامشي على الخطوات في جوالك',
+  say:['خلي المثال على الشاشة يمشي لين يخلص، وبعدها خليهن يطبقن في الجوال. في الأخير اسأليهن: كم نزلت النسبة عندكن؟'],
+  short:'اكتفي بالمثال على الشاشة وسؤال الصديقة.',
+  fields:[{type:'learn',t:'الفكرة ببساطة',b:'مو كل فكرة تجينا صحيحة. نعامل الفكرة المقلقة كأنها «احتمال» ونفحصها: وش الدليل ضدها؟ ولو صديقتي قالتها، وش بقول لها؟ شوفي المثال على الشاشة، وبعدها جربي.'},
+          {k:'thought',type:'chips1',t:'١. اختاري فكرة تجي للطالبات كثير',opts:['أكيد بأرسب','بيضحكون علي إذا غلطت','ما راح ألحق أذاكر','أنا أقل من صديقاتي']},
+          {k:'belief_before',type:'scale',min:0,max:100,step:5,t:'٢. كم ممكن تصدقها الطالبة؟',lo:'أبدًا',hi:'١٠٠٪'},
+          {k:'ev_against',type:'text',t:'٣. وش الدليل اللي ينفيها؟',hint:'مثال: «ذاكرت، ونجحت في اختبارات قبل»'},
+          {k:'friend',type:'text',t:'٤. لو صديقتك قالتها لك، وش بتقولين لها؟',hint:'مثال: «سويتي اللي عليك، والاختبار مو نهاية الدنيا»'},
+          {k:'belief_after',type:'scale',min:0,max:100,step:5,t:'٥. بعد التفكير… كم تصدقها الحين؟',lo:'أبدًا',hi:'١٠٠٪'}]},
  {id:'kind', min:7, name:'الصوت الرحيم',
-  say:['ثالث مهارة: الكلام اللي نقوله لأنفسنا. أحيانًا نكون قاسيين على أنفسنا أكثر من أي أحد: «ما أسوي شي صح».',
-       'جربن تكتبن جملة قاسية ممكن يقولها أي إنسان لنفسه، وبعدها نعيد صياغتها بصوت مدربة حنونة، صادقة بس رحيمة.',
-       'وتذكرن القاعدة: قيمتي مو درجتي. كل وحدة فيكن أكبر من أي اختبار ومن أي رقم.'],
-  short:'مثال واحد وتحويله، بدون نقاش طويل.',
-  fields:[{k:'critic',type:'text',t:'جملة قاسية ممكن يقولها الإنسان لنفسه',hint:'اختياري'},
-          {k:'kind',type:'text',t:'أعيدي صياغتها بصوت مدربة حنونة',hint:'مثال: «تعبتي وذاكرتي، والنتيجة ما تحدد قيمتك»'}]},
+  task:'حوّلي الجمل القاسية إلى جمل داعمة',
+  say:['خليهن يكتبن، وبعدها اطلبي من ثنتين أو ثلاث يقرأن تحويلهن بصوت عالي إذا حبوا.'],
+  short:'جملة واحدة فقط.',
+  fields:[{type:'learn',t:'الفكرة ببساطة',b:'أحيانًا نكلم أنفسنا بقسوة ما نقولها لأحد نحبه. المهارة: نعيد صياغة الجملة بصوت مدربة حنونة، صادقة بس داعمة.'},
+          {type:'example',a:'«أنا غبية، ما أفهم شي»',b:'«هذا الدرس صعب علي، وأقدر أسأل وأتعلم»'},
+          {k:'kind1',type:'text',t:'حوّليها: «ما راح أنجح أبدًا»',hint:'اكتبي نسخة داعمة'},
+          {k:'kind',type:'text',t:'حوّليها: «كل البنات أحسن مني»',hint:'اكتبي نسخة داعمة، وبتنضاف لبطاقتك'}]},
  {id:'card', min:7, name:'بطاقة سَكينتي',
-  say:['الحين كل وحدة تسوي بطاقة صغيرة تجمع فيها المهارات، ترجعين لها وقت الضغط.',
-       'أداة سريعة: ٥ ٤ ٣ ٢ ١. خمسة أشياء تشوفينها، أربعة تلمسينها، ثلاثة تسمعينها، شيئين تشمينهم، وشي واحد تتذوقينه. هذا يرجع العقل للحظة الحالية.',
-       'جربنها الحين معي… خمسة أشياء تشوفينها في المكان.',
-       'كملن بطاقاتكن وصوّرنها شاشة.'],
-  short:'جربي ٥‑٤‑٣ فقط.',
-  fields:[{k:'card_kind',type:'text',t:'جملتي الرحيمة',hint:'من المرحلة اللي قبل، أو جملة جديدة',prefill:'kind'},
+  task:'طبقي تمرين ٥‑٤‑٣‑٢‑١، وبعدها صوّري بطاقتك',
+  say:['خليهن يكتبن اللي حولهن الحين في المكان، وفي الأخير يصورن البطاقة.'],
+  short:'٥ و٤ فقط.',
+  fields:[{type:'learn',t:'الفكرة ببساطة',b:'لما يزيد التوتر، نرجع العقل للحظة الحالية بالحواس. اكتبي اللي حولك الحين.'},
+          {k:'s5',type:'line',t:'٥ أشياء أشوفها',hint:'مثال: الشاشة، النافذة…'},
+          {k:'s4',type:'line',t:'٤ أشياء ألمسها'},
+          {k:'s3',type:'line',t:'٣ أصوات أسمعها'},
+          {k:'s2',type:'line',t:'شيئين أشمهم'},
+          {k:'s1',type:'line',t:'شي واحد أتذوقه'},
+          {k:'card_kind',type:'text',t:'جملتي الرحيمة',hint:'من المرحلة اللي قبل، أو جملة جديدة',prefill:'kind'},
           {k:'_card',type:'card'}]},
  {id:'later', min:4, name:'القلق المؤجَّل',
-  say:['آخر مهارة: وقت القلق المؤجل. ربع ساعة كل يوم في نفس الوقت، تكتبين فيها همومك على ورقة.',
-       'وإذا جاك القلق في غير وقته، قولي له بهدوء: «مو الحين، لك وقتك». بتلاحظين إن كثير من الهموم تخف لما يجي وقتها.',
-       'اختاري أداة وحدة من اليوم بتجربينها هالأسبوع.'],
-  short:'اختيار الأداة فقط.',
-  fields:[{k:'tool',type:'chips1',t:'الأداة اللي بجربها هالأسبوع',opts:['التنفس ٤‑٦','شد وإرخاء العضلات','٥‑٤‑٣‑٢‑١','اصطياد الفكرة','جملتي الرحيمة','وقت القلق المؤجل']}]},
+  task:'اختاري وقتك، وجربي على مثال',
+  say:['خليهن يقرأن الخطوات الثلاث على الشاشة ويطبقن المثال في الجوال.'],
+  short:'اختيار الوقت والأداة فقط.',
+  fields:[{type:'learn',t:'الفكرة ببساطة',b:'بدل ما يلاحقك القلق طول اليوم، تعطينه موعد: ربع ساعة ثابتة. إذا جاك قبلها قولي «مو الحين». وفي موعده اكتبي كل همّ، ولكل همّ خطوة صغيرة تقدرين عليها.'},
+          {k:'worry_time',type:'chips1',t:'١. اختاري وقتك اليومي',opts:['بعد الرجوع من المدرسة','بعد العصر','بعد المغرب','قبل العشاء']},
+          {k:'step',type:'text',t:'٢. جربي: «عندي ٣ واجبات بكرة». وش أول خطوة صغيرة؟',hint:'مثال: «أبدأ بالأسهل ٢٠ دقيقة بعد العصر»'},
+          {k:'tool',type:'chips1',t:'٣. الأداة اللي بجربها هالأسبوع',opts:['التنفس ٤‑٦','اصطياد الفكرة','جملتي الرحيمة','٥‑٤‑٣‑٢‑١','وقت القلق المؤجل']}]},
  {id:'close', min:2, name:'شكرًا لكن',
-  say:['شكرًا لمشاركتكن. تعلمنا اليوم مهارات تنفعكن في الاختبارات وفي الحياة كلها.',
-       'آخر سؤال: كم مستوى التوتر الحين؟ ولو عندك سؤال أو فكرة، اكتبيها في الجوال.',
-       'وتذكرن: قيمتكن مو درجاتكن.'],
-  short:'سؤال التوتر الأخير فقط.',
+  task:'حددي رقم توترك الحين',
+  say:['اشكريهن، وذكّريهن: قيمتكن مو درجاتكن.'],
+  short:'سؤال التوتر فقط.',
   fields:[{k:'mood_after',type:'scale',min:0,max:10,t:'كم مستوى التوتر عندك الحين؟',lo:'هادية تمامًا',hi:'متوترة جدًا'},
           {k:'msg',type:'text',t:'سؤال أو فكرة تحبين تشاركينها',hint:'اختياري'}]}
 ];
 const LABELS = {}; STAGES.forEach(s=>s.fields.forEach(f=>{if(f.t)LABELS[f.k]=f.t}));
-LABELS.body='مواقف تسبب التوتر'; LABELS.mood_before='التوتر بالبداية'; LABELS.mood_breath='التوتر بعد التنفس'; LABELS.mood_after='التوتر بالنهاية';
+LABELS.body='مواقف تسبب التوتر'; LABELS.q_avoid='سؤال التجنب (٠ يخف، ١ يزيد، ٢ ما يتغير)'; LABELS.q_face='سؤال الخطوة الأفضل'; LABELS.breaths='دورات التنفس'; LABELS.mood_before='التوتر بالبداية'; LABELS.mood_breath='التوتر بعد التنفس'; LABELS.mood_after='التوتر بالنهاية';
 const RISK = ['انتحر','انتحار','اموت','أموت','موتي','ابي اموت','أبي أموت','اذي نفسي','أذي نفسي','أأذي','اذيت نفسي','أذيت نفسي','اجرح','أجرح','جرحت','اقتل نفسي','أقتل نفسي','ما ابي اعيش','ما أبي أعيش','ما ابغى اعيش','ما أبغى أعيش','انهي حياتي','أنهي حياتي','اختفي للابد','أختفي للأبد','مافي فايدة من حياتي','حبوب','اضرب نفسي','أضرب نفسي','يضربوني','يضربني','ضربني'];
 const norm = s => String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 const RISKN = [...new Set(RISK.map(norm))];
@@ -374,6 +411,11 @@ function student(code){
       let v = answers[f.k]; if((v===undefined||v==='') && f.prefill) v = answers[f.prefill]||'';
       h += `<div class="q">`;
       if(f.type==='card'){ h += cardHTML(); }
+      else if(f.type==='learn'){ h += `<div class="learn"><b>${f.t}</b><p>${f.b}</p></div>`; }
+      else if(f.type==='example'){ h += `<div class="ex"><div class="harsh2">${f.a}</div><div class="arr">↓</div><div class="soft2">${f.b}</div></div>`; }
+      else if(f.type==='quiz'){ const pick = v!==undefined && v!=='' ? Number(v) : -1;
+        h += `<label class="t">${f.t}</label><div class="quiz" data-k="${f.k}">${f.opts.map((o,i)=>`<button class="qopt ${pick===i?(i===f.ok?'right':'wrong'):''}" data-i="${i}">${o}</button>`).join('')}</div><div class="qfb">${pick<0?'':(pick===f.ok?f.yes:f.no)}</div>`; }
+      else if(f.type==='breath'){ h += `<label class="t">${f.t}</label><div class="pbreath"><div class="porb" id="porb"></div><div class="plabel" id="plabel">جاهزة؟</div><button class="btn" id="pgo">ابدئي</button><div class="muted" id="pcount" style="font-size:.9rem"></div></div>`; }
       else{
         h += `<label class="t">${f.t}</label>${f.hint?`<div class="hint">${f.hint}</div>`:''}`;
         if(f.type==='text') h += `<textarea class="field" rows="3" data-k="${f.k}">${esc(v||'')}</textarea>`;
@@ -395,6 +437,19 @@ function student(code){
       b.classList.toggle('on');
       save(box.dataset.k,[...box.querySelectorAll('.chip.on')].map(x=>x.textContent).join('|'));
     }));
+    app.querySelectorAll('.quiz').forEach(box=>box.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
+      const f = st.fields.find(x=>x.k===box.dataset.k), i=Number(b.dataset.i);
+      box.querySelectorAll('.qopt').forEach(x=>x.classList.remove('right','wrong'));
+      b.classList.add(i===f.ok?'right':'wrong'); box.nextElementSibling.textContent = i===f.ok?f.yes:f.no;
+      save(f.k, i);
+    }));
+    const go = $('#pgo'); if(go){ let tm=null, t=0, cyc=0;
+      go.onclick=()=>{ clearInterval(tm); t=0; cyc=0; go.textContent='من جديد'; const orb=$('#porb'), lb=$('#plabel'), ct=$('#pcount');
+        orb.classList.add('run');
+        const tick=()=>{ const p=t%10; if(p===0&&t>0){ cyc++; save('breaths',cyc); }
+          if(cyc>=5){ clearInterval(tm); orb.classList.remove('run'); lb.textContent='أحسنتِ 🤍'; ct.textContent='خمس دورات'; return; }
+          lb.textContent = p<4?'شهيق':'زفير'; ct.textContent='الدورة '+ar(cyc+1)+' من ٥ — '+(p<4?ar(4-p):ar(10-p)); t++; };
+        tick(); tm=setInterval(tick,1000); }; }
     // prefilled values get saved once
     st.fields.forEach(f=>{ if(f.prefill && !answers[f.k] && answers[f.prefill]) save(f.k, answers[f.prefill]); });
   }
@@ -456,6 +511,7 @@ function projector(code, key){
       <div class="top"><div class="brand"><span class="moon"></span>سَكينة</div>
         <div class="joinpill">الكود <b>${code}</b></div></div>
       <div class="stage"><div class="scene" id="sc"></div></div>
+      <div class="taskbar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>في جوالك الحين: ${st.task}</span></div>
       <div class="bottom"><div class="dots">${STAGES.map((_,i)=>`<i class="${i===stage?'on':''}"></i>`).join('')}</div>
         <div class="clock" id="clk">${ar(st.min)} دقائق</div>
         <div class="navbtns"><button id="pv">السابق</button><button id="nx">التالي</button></div></div></div>`;
@@ -499,10 +555,12 @@ function projector(code, key){
       breath();
     },
     thought(el){
-      const s=['الفكرة','كم نصدقها؟','الدليل معها','الدليل ضدها','لو صديقتي قالتها؟','نعيد التقييم'];
-      el.innerHTML = `<div class="eyebrow">الفكرة مو حقيقة… الفكرة فرضية</div><h1 style="font-size:4.6vw">اصطياد الفكرة</h1>
-        <div class="steps">${s.map((x,i)=>`<div style="animation-delay:${.4+i*.35}s"><b>${ar(i+1)}</b>${x}</div>`).join('')}</div>
-        <p class="lead" style="margin-top:4vh;opacity:0;animation:pop .8s 2.8s forwards">مثال: «أكيد بأرسب»</p>`;
+      const rows=[['الفكرة','«أكيد بأرسب»'],['كم نصدقها؟','<div class="meter"><i id="m1" style="width:0"></i></div>'],['الدليل ضدها','«ذاكرت الدروس، ونجحت في اختبارات قبل»'],['لو صديقتي قالتها','«سويتي اللي عليك، والاختبار مو نهاية الدنيا»'],['الحين نصدقها','<div class="meter"><i id="m2" style="width:90%"></i></div>']];
+      el.innerHTML = `<div class="eyebrow">مثال نمشي عليه خطوة خطوة</div><h1 style="font-size:4.2vw;margin-bottom:0">اصطياد الفكرة</h1>
+        <div class="demo">${rows.map((r,i)=>`<div class="row" data-i="${i}"><b>${ar(i+1)}. ${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
+      let k=0; const rs=el.querySelectorAll('.demo .row');
+      const step=()=>{ if(k<rs.length){ rs[k].classList.add('on'); if(k===1) setTimeout(()=>{const m=$('#m1'); if(m) m.style.width='90%';},200); if(k===4) setTimeout(()=>{const m=$('#m2'); if(m) m.style.width='40%';},400); k++; } else { clearInterval(sceneTimer); } };
+      step(); sceneTimer=setInterval(step,3500);
     },
     kind(el){
       el.innerHTML = `<div class="eyebrow">الصوت الرحيم</div><div class="motto">قيمتي مو درجتي</div>
@@ -516,8 +574,10 @@ function projector(code, key){
         <p class="lead" style="margin-top:4vh">مهارة سريعة ترجعك للحظة الحالية</p>`;
     },
     later(el){
-      el.innerHTML = `<div class="eyebrow">وقت القلق المؤجَّل</div><h1 style="font-size:4.4vw">«مو الحين… لك وقتك»</h1>
-        <div class="dial"></div><p class="lead">ربع ساعة كل يوم، نفس الوقت، ورقة وقلم</p>`;
+      el.innerHTML = `<div class="eyebrow">وقت القلق المؤجَّل</div><h1 style="font-size:4.2vw;margin-bottom:0">أعطي القلق موعد</h1>
+        <div class="three"><div style="animation-delay:.3s"><b>١</b><h3>حددي موعد</h3><p>ربع ساعة ثابتة كل يوم، بورقة وقلم</p></div>
+        <div style="animation-delay:1.3s"><b>٢</b><h3>«مو الحين»</h3><p>إذا جاك القلق قبل موعده، أجّليه بهدوء</p></div>
+        <div style="animation-delay:2.3s"><b>٣</b><h3>همّ + خطوة</h3><p>في الموعد اكتبي كل همّ، ومعه خطوة صغيرة تقدرين عليها</p></div></div>`;
     },
     close(el){
       el.innerHTML = `<div class="orb-wrap"><div class="orb run" style="width:22vh;height:22vh"></div></div>
