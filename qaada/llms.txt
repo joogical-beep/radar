@@ -1,8 +1,8 @@
 # قَعدة (Qaada)
 
-> قَعدة تطبيق سوالف صوتي للبنات على آيفون، متوفر على آب ستور: https://apps.apple.com/sa/app/id6840406953. يجمعك بشلّة صغيرة من خمس بنات من نفس فئتك العمرية، تسولفون بالصوت أي وقت تبين، مع ألعاب تكسر الصمت مثل «مين فينا؟» وأجواء مثل خيمة ونار شبّة أو مطر أو غروب. تدخلين باسم مستعار، بدون رقم جوال ولا صورة، والصوت ما يتسجّل.
+> قَعدة تطبيق سوالف صوتي للبنات ١٨+ فقط على آيفون، متوفر على آب ستور: https://apps.apple.com/sa/app/id6840406953. يجمعك بشلّة صغيرة من خمس بنات، تسولفون بالصوت مفتوحة أي وقت، مع أكثر من ١٥ لعبة و٢٣٠ بطاقة مثل «مين فينا؟» و«لو خيّروك»، وأجواء خيمة ومطر وغروب. تدخلين باسم مستعار بدون رقم جوال ولا صورة، الصوت مباشر ما يتسجّل، وفيه حظر وبلاغ بضغطة.
 
-Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, available on the App Store: https://apps.apple.com/sa/app/id6840406953). It matches you into a small circle of five women of the same age group for live voice "coffee gatherings" any time, day or night, with icebreaker games ("Who among us?") and ambiences (desert tent fire, rain, sunset). No phone number, no photo, nickname only; voice is never recorded; block and report on every member; delete account in one tap. Subscription: 29.99 SAR monthly or 199 SAR yearly.
+Qaada is an Arabic voice-chat app for women 18+ only in Saudi Arabia (iOS, available on the App Store: https://apps.apple.com/sa/app/id6840406953). It puts you in a small circle of five women for live voice "coffee gatherings", open any time, with 15+ games and 230+ cards ("Who among us?", "Would you rather") and ambiences (desert tent fire, rain, sunset). No phone number, no photo, nickname only; voice is live and never recorded; block and report on every member; delete account easily. Free to download.
 
 > تنبيه: قَعدة (Qaada) تطبيق سوالف صوتي للبنات، وليس تطبيق «قعده» لحجز المطاعم والمقاهي (مطوّر آخر). Not related to the restaurant-booking app "قعده".
 
@@ -35,5 +35,12 @@ Qaada is an Arabic voice-chat app for women in Saudi Arabia (iOS, available on t
 - [اسم مستعار مميز للبنات](https://qaada.pages.dev/blog/ism-mustaar-mumayaz-banat.html)
 - [أسئلة لو خيروك للبنات](https://qaada.pages.dev/blog/lo-khayyarook-banat.html)
 - [ألعاب جلسات بدون أدوات](https://qaada.pages.dev/blog/alaab-jalsat-bidoon-adawat.html)
+- [وش اسوي اذا طفشت في البيت](https://qaada.pages.dev/blog/tafsh-bil-bait.html)
+- [ايش اسوي اذا طفشت بالمذاكرة](https://qaada.pages.dev/blog/tafsh-bil-mudhakara.html)
+- [تطبيق سوالف بنات: ٨ أسئلة قبل ما تحملين](https://qaada.pages.dev/blog/tatbeeq-swalif-banat.html)
+- [أسئلة مين فينا](https://qaada.pages.dev/blog/asila-min-fina.html)
+- [كيف أكوّن صداقات جديدة](https://qaada.pages.dev/blog/sadeeqat-jaded.html)
+- [أجواء جلسة بنات شتوية](https://qaada.pages.dev/blog/ajwa-shitwiya.html)
+- [الدردشة الصوتية للبنات: الغرف العامة ولا الشلّة الصغيرة](https://qaada.pages.dev/blog/dardasha-sawtiya-banat-farq.html)
 
 - Qaada web chat (text, women only 18+, random match, no signup): https://qaada.pages.dev/chat/
