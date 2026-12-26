@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reading exam review</title>
-<meta name="claude:search" content="Simple Grade 4 reading exam review in easy English. Four texts with book page pictures, short sentences, key terms, practice questions that repeat until correct, word cards, a trip paragraph and a practice test with a copyable report. Light, bright study guide and quiz.">
+<meta name="claude:search" content="Simple Grade 4 reading exam review in easy English. Four texts with book page pictures, short sentences, key terms, practice questions that repeat until correct, word cards, a trip paragraph and a practice test that opens when all parts are done, and a report of study time, first-try scores and quick guesses. Light, bright study guide and quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#22304a;--line:#d5deea;--ok:#0f7a48;--no:#c0341d;--c:#fff0b8;--a:#ffc940}
@@ -30,14 +30,25 @@ nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;b
 label{display:block;margin:12px 0;font-weight:800}input,textarea{display:block;width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:8px 12px;font-weight:500}textarea{min-height:84px}
 .par{font-size:20px;line-height:1.9;background:var(--c);border-radius:18px;padding:18px}.par u{text-decoration:none;border-bottom:2px solid var(--ink);color:transparent;cursor:pointer}.par u.s{color:inherit}
 .rep{white-space:pre-wrap;background:#fff;border-radius:12px;padding:14px;font-size:16px;overflow-wrap:anywhere}
+#al{width:min(88vw,420px);height:fit-content;color:var(--ink);margin:auto;border-radius:22px;padding:24px;background:#ffe6e2;text-align:center}#al button{position:static;width:100%;margin-top:12px}#al::backdrop{background:#22304acc}.warn{background:#ffe6e2;border-radius:12px;padding:8px 14px;margin-top:12px;font-weight:800}
+a.big{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;text-decoration:none;color:inherit;margin:18px 0 10px;text-align:center}.lk{color:inherit;text-decoration:none}button:disabled{cursor:default;opacity:.75}.o:disabled{opacity:1}
 dialog{width:100vw;max-width:none;height:100%;max-height:none;border:0;padding:0;background:#fff}dialog div{overflow:auto;height:100%}dialog img{width:max(100%,900px);display:block;margin-top:68px}dialog button{position:fixed;top:10px;left:10px}
 </style></head><body>
 <nav id="nav" aria-label="Parts"></nav><main id="m"></main>
 <dialog id="zd" aria-label="Book page"><div><img alt="Book page"></div><button class="go">Close</button></dialog>
+<dialog id="al" aria-labelledby="alh"><h2 id="alh" style="margin:0">Mom can see that you left!</h2><p id="alt"></p><p>It is in your report. Let's finish this part.</p><button class="go" id="alb">Keep studying</button></dialog>
 <script>{
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let S={};try{S=JSON.parse(localStorage.lit4en||'{}')}catch(e){}
 const save=()=>{try{localStorage.lit4en=JSON.stringify(S)}catch(e){}};
+let cur='home',act=Date.now();S.t=S.t||{};S.r=S.r||{};S.out=S.out||0;S.fast=S.fast||0;S.tests=S.tests||[];
+for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>act=Date.now(),{passive:true,capture:true});
+let tick=0;setInterval(()=>{if(document.hidden||Date.now()-act>90000)return;S.t[cur]=(S.t[cur]||0)+1;if(++tick%5==0)save()},1000);
+S.away=S.away||0;S.list=S.list||[];let skip=0;
+const back=()=>{const h=S.hid;S.hid=0;if(!h||cur==='report'){save();return}const sec=Math.round((Date.now()-h)/1000);if(sec<5){save();return}
+ S.out++;S.away+=sec;S.list.push([h,sec]);save();$('#alt').textContent='You left '+S.out+(S.out===1?' time':' times')+'. You were away for '+(sec<60?sec+' seconds':Math.round(sec/60)+' min')+'.';if(!$('#al').open)$('#al').showModal()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){S.hid=skip?0:S.hid||Date.now();skip=0;save()}else back()});
+const PARTS=['earth','talent','ant','poems','words','write'],ready=()=>PARTS.every(k=>S[k]);
 const TTS='speechSynthesis'in window,say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)};
 const spk=t=>TTS?`<button class="say" data-say="${esc(t)}" aria-label="Listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9q3 3 0 6"/></svg></button>`:'';
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -78,51 +89,61 @@ const XQ=[[['A synonym for substantial is...',['large','small','fast'],'Synonym 
 [['A synonym for annoyed is...',['irritated','happy','sleepy'],'Synonym = same meaning.','v156']],
 [['Which thing is brittle?',['a dry leaf','a pillow','water'],'It breaks easily.','v182'],['An antonym for outstretched is...',['folded','wide','long'],'Folded wings are closed.','v182'],['Which word rhymes with fall?',['ball','fell','fast'],'Same end sound.','v182']]];
 const wq=a=>a.map(w=>['Which word means "'+w[1]+'"?',[w[0],...mix(a.filter(x=>x!==w)).slice(0,2).map(x=>x[0])],w[2],WP[W.indexOf(w)]]);
-const V=[['home','Start','#fff0b8','#ffc940'],...Object.entries(ST).map(([k,v])=>[k,k=='earth'?'Earth':k=='talent'?'Talent Show':k=='ant'?'Ant':'Poems',v.c,v.a]),['words','Words','#efe4ff','#ffc940'],['write','Writing','#dff5e6','#ffc940'],['exam','Test','#ffe9d1','#ffb84d']];
+const V=[['home','Start','#fff0b8','#ffc940'],...Object.entries(ST).map(([k,v])=>[k,k=='earth'?'Earth':k=='talent'?'Talent Show':k=='ant'?'Ant':'Poems',v.c,v.a]),['words','Words','#efe4ff','#ffc940'],['write','Writing','#dff5e6','#ffc940'],['exam','Test','#ffe9d1','#ffb84d'],['report','Report','#dff5e6','#7fd6a2']];
 const EX=[['earth','What do weathering, erosion, and deposition do?','Weathering breaks rocks. Erosion carries them away. Deposition drops them in a new place.'],['talent','What is Maura\'s problem? How does she solve it?','Tina takes charge and Maura does not speak up. She tells Tina the truth.'],['ant','What is the lesson of the play?','Prepare for the future.'],['poems','What is the difference between a simile and a metaphor?','A simile uses like or as. A metaphor does not.']];
 
-function quiz(el,qs,o){let Q=mix(qs),ok=0,first=0;const tot=Q.length,seen=new Set,log=[];
- const draw=()=>{if(!Q.length){S[o.id]=o.exam?first+' of '+tot:1;if(S.words0&&S.words1&&S.words2&&S.words3)S.words=1;save();
+function quiz(el,qs,o){let Q=mix(qs),ok=0,first=0;const tot=Q.length,seen=new Set,log=[];let fast=0;
+ const draw=()=>{if(!Q.length){S[o.id]=o.exam?first+' of '+tot:1;if(o.exam)S.tests.push({n:first,tot,fast,log,d:Date.now()});else{(S.r[o.id]=S.r[o.id]||[]).push([first,tot,fast])}if(S.words0&&S.words1&&S.words2&&S.words3)S.words=1;save();
   el.innerHTML=`<h3>${o.exam?'You got '+first+' of '+tot:'Great! You finished.'}</h3><p>${o.exam?(first>=tot*.8?'You are ready!':'Read the parts you missed. Then try again.'):first+' of '+tot+' right the first time.'}</p><button class="go" data-r>Play again</button>`;
-  if(o.exam)report(el,log);el.querySelector('[data-r]').onclick=()=>quiz(el,o.exam?pick():qs,o);return}
-  const q=Q[0];el.innerHTML=`<div class="bar"><i style="width:${ok/tot*100}%"></i></div><div class="q">${esc(q[0])}</div>${mix(q[1]).map(x=>`<button class="o">${esc(x)}</button>`).join('')}<div aria-live="polite"></div>`;
+  if(o.exam)report(el);el.querySelector('[data-r]').onclick=()=>quiz(el,o.exam?pick():qs,o);return}
+  const q=Q[0],t0=Date.now();el.innerHTML=`<div class="bar"><i style="width:${ok/tot*100}%"></i></div><div class="q">${esc(q[0])}</div>${mix(q[1]).map(x=>`<button class="o">${esc(x)}</button>`).join('')}<div aria-live="polite"></div>`;
   const live=el.querySelector('[aria-live]'),bs=[...el.querySelectorAll('.o')];
   bs.forEach(b=>b.onclick=()=>{const good=b.textContent===q[1][0];bs.forEach(x=>{x.disabled=true;if(x.textContent===q[1][0])x.classList.add('y')});if(!good)b.classList.add('x');
-   if(!seen.has(q)){seen.add(q);if(good)first++}if(o.exam)log.push([q.src,good,q[0],b.textContent,q[1][0]]);
+   if(Date.now()-t0<2000){fast++;S.fast++}if(!seen.has(q)){seen.add(q);if(good)first++}if(o.exam)log.push([q.src,good,q[0],b.textContent,q[1][0]]);
    Q.shift();if(good||o.exam)ok++;else Q.splice(Math.min(3,Q.length),0,q);
-   live.innerHTML=`<p><b style="color:var(--${good?'ok':'no'})">${good?'Yes!':'Not this one.'}</b> ${o.exam?'':esc(q[2])}</p><button class="go" style="width:100%" data-n>Next</button>${o.exam?'':pic(q[3])}`;const n=live.querySelector('[data-n]');n.onclick=draw;n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})})};draw()}
+   live.innerHTML=`<p><b style="color:var(--${good?'ok':'no'})">${good?'Yes!':'Not this one.'}</b> ${o.exam?'':esc(q[2])}</p><button class="go" style="width:100%" data-n>Next</button>${o.exam?'':pic(q[3])}`;const n=live.querySelector('[data-n]');n.onclick=draw;if(!good&&!o.exam){n.disabled=true;n.textContent='Read the answer...';setTimeout(()=>{n.disabled=false;n.textContent='Next'},4000)}else n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})})};draw()}
 function pick(){const r=[];for(const k in ST)mix(ST[k].q).slice(0,4).forEach(q=>{const c=[...q];c.src=ST[k].t;r.push(c)});for(let i=0;i<4;i++)mix([...wq(W.slice(i*8,i*8+8)),...XQ[i]]).slice(0,2).forEach(c=>{c.src='Words';r.push(c)});return r}
-function report(el,log){S.ex=S.ex||{};const d=document.createElement('div');
- d.innerHTML=`<h3 style="margin-top:28px">Last step: say it in your words</h3>${EX.map(x=>`<label>${x[1]}<textarea id="x-${x[0]}">${esc(S.ex[x[0]]||'')}</textarea></label>`).join('')}<button class="go" id="cp" style="width:100%">Copy my report</button><div id="rp"></div>`;el.append(d);
- d.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.ex[t.id.slice(2)]=t.value;save()});
- $('#cp').onclick=async()=>{const by={};log.forEach(l=>{const b=by[l[0]]=by[l[0]]||[0,0];b[1]++;if(l[1])b[0]++});const bad=log.filter(l=>!l[1]);
-  const t='MY REPORT, '+new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+'\nScore: '+(log.length-bad.length)+' of '+log.length+'\n\n'+Object.entries(by).map(([k,v])=>k+': '+v[0]+' of '+v[1]+(v[0]/v[1]>=.75?' (good)':' (read again)')).join('\n')+(bad.length?'\n\nMISSED\n'+bad.map(l=>l[2]+'\nMy answer: '+l[3]+'\nRight answer: '+l[4]).join('\n\n'):'')+'\n\nIN MY WORDS\n'+EX.map(x=>x[1]+'\nI wrote: '+($('#x-'+x[0]).value.trim()||'(empty)')+'\nGood answer: '+x[2]).join('\n\n');
-  let c=1;try{await navigator.clipboard.writeText(t)}catch(e){c=0}
-  $('#rp').innerHTML='<p><b>'+(c?'Copied! Now paste it in a message to Mom.':'Hold the text below, copy it, and send it to Mom.')+'</b></p><div class="rep"></div>';$('.rep').textContent=t}}
+function report(el){S.ex=S.ex||{};const d=document.createElement('div');
+ d.innerHTML=`<h3 style="margin-top:28px">Last step: say it in your words</h3>${EX.map(x=>`<label>${x[1]}<textarea id="x-${x[0]}">${esc(S.ex[x[0]]||'')}</textarea></label>`).join('')}<a class="big go" href="#report">See my report</a>`;el.append(d);
+ d.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.ex[t.id.slice(2)]=t.value;save()})}
+const NAME={earth:'A World of Change',talent:'The Talent Show',ant:'The Ant and the Grasshopper',poems:'Four animal poems',words:'32 words',write:'My trip'};
+const mins=x=>{const m=Math.round((x||0)/60);return (x&&m<1)?'less than 1 min':m+' min'};
+function state(k){const R=k==='words'?[0,1,2,3].map(i=>(S.r['words'+i]||[])[0]).filter(Boolean):(S.r[k]||[]).slice(0,1),f=R.reduce((a,x)=>a+x[0],0),t=R.reduce((a,x)=>a+x[1],0),q=R.reduce((a,x)=>a+x[2],0),need=k==='write'?120:300;
+ let v='Done well';if(!S[k])v='Not finished';else if((S.t[k]||0)<need)v='Too quick';else if(t&&q/t>.3)v='Guessing';else if(t&&f/t<.6)v='Needs review';return {f,t,q,v}}
+function text(){const T=S.tests[S.tests.length-1],o=['MY REPORT, '+new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}),'Study time: '+mins(Object.values(S.t).reduce((a,b)=>a+b,0)),'Left the page: '+S.out+' times, '+mins(S.away)+' away'+(S.list.length?' ('+S.list.slice(-10).map(x=>new Date(x[0]).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})).join(', ')+')':''),'Answers in under 2 seconds: '+S.fast,''];
+ PARTS.forEach(k=>{const x=state(k);o.push(NAME[k]+': '+x.v+', '+mins(S.t[k])+(x.t?', '+x.f+' of '+x.t+' right the first time':''))});
+ o.push('');if(!T)o.push('TEST: not taken yet');else{o.push('TEST: '+S.tests.map(x=>x.n+' of '+x.tot).join(', then '));const bad=T.log.filter(l=>!l[1]);if(bad.length)o.push('','MISSED IN THE LAST TEST',bad.map(l=>l[2]+'\nMy answer: '+l[3]+'\nRight answer: '+l[4]).join('\n\n'));
+  o.push('','IN MY WORDS',EX.map(x=>x[1]+'\nI wrote: '+(((S.ex||{})[x[0]]||'').trim()||'(empty)')+'\nGood answer: '+x[2]).join('\n\n'))}return o.join('\n')}
 
 const hero=(t,p,h)=>`<section class="hero"><div class="w"><h1>${t}</h1><p>${p}</p>${h||''}</div></section>`;
 const F=[['city','City','Abha'],['when','When?','last summer'],['who','With who?','my family'],['how','How did you go?','by car'],['saw','What did you see?','the green mountains'],['did','What did you do?','rode the cable car'],['ate','What did you eat?','rice and honey'],['feel','How did you feel?','happy']];
 const para=()=>{const g=k=>$('#w-'+k).value.trim()||'...';return `I want to tell you about my trip to ${g('city')}. I went there ${g('when')} with ${g('who')}. We went ${g('how')}. First, we saw ${g('saw')}. Then, we ${g('did')}. After that, we ate ${g('ate')}. I felt very ${g('feel')}. I hope to visit ${g('city')} again.`};
 const card=(k,t,i)=>`<a href="#${k}">${i?`<img src="b/${i}.jpg" alt="">`:''}<span>${t}${S[k]?`<small>${S[k]===1?'Done':S[k]}</small>`:''}</span></a>`;
-const P={home:()=>hero('Reading exam review','Tap a picture to start.',`<div class="cards">${Object.entries(ST).map(([k,s])=>card(k,s.t,s.h)).join('')}${card('words','32 words')}${card('write','Write about a trip')}</div><div class="cards" style="grid-template-columns:1fr">${card('exam','Take the test when you finish')}</div>`)+`<div class="w"><h2>5 questions for every story</h2>${[['Who?','Characters'],['Where and when?','Setting'],['What is the problem?','Conflict'],['How does it end?','Resolution'],['What is the lesson?','Theme']].map((x,i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${x[0]}</b><br>${x[1]}</div>${spk(x[0]+' '+x[1])}</div>`).join('')}<div style="height:40px"></div></div>`,
+const P={home:()=>hero('Reading exam review','Tap a picture to start.',`<p class="warn">Stay on this page. Mom can see when you leave.</p><div class="cards">${Object.entries(ST).map(([k,s])=>card(k,s.t,s.h)).join('')}${card('words','32 words')}${card('write','Write about a trip')}</div><div class="cards" style="grid-template-columns:1fr">${card('exam','Take the test when you finish')}${card('report','See my report')}</div>`)+`<div class="w"><h2>5 questions for every story</h2>${[['Who?','Characters'],['Where and when?','Setting'],['What is the problem?','Conflict'],['How does it end?','Resolution'],['What is the lesson?','Theme']].map((x,i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${x[0]}</b><br>${x[1]}</div>${spk(x[0]+' '+x[1])}</div>`).join('')}<div style="height:40px"></div></div>`,
 words:()=>hero('32 words','Read the word. Say the meaning. Turn the card.')+`<div class="w"><div class="btns">${['Earth','Talent Show','Ant','Poems'].map((x,i)=>`<button data-g="${i}">${x}</button>`).join('')}</div><div id="wc"></div><h2>Practice</h2><div class="quiz" id="z"></div><h2>In the book</h2><div id="bp" style="padding-bottom:44px"></div></div>`,
 write:()=>hero('My trip','Change the words. Tell about your trip.')+`<div class="w">${F.map(f=>`<label>${f[1]}<input id="w-${f[0]}" value="${esc((S.w||{})[f[0]]??f[2])}" autocomplete="off"></label>`).join('')}<h2>My paragraph</h2><div class="par" id="par"></div><p>Read it 3 times. Hide some words and try again. Tap a line to see the word.</p><div class="btns"><button data-l="0">Show all</button><button data-l="1">Hide some</button><button data-l="2">Hide more</button></div><div class="btns" style="margin-bottom:44px">${TTS?'<button id="rd">Listen</button>':''}<button class="go" id="wd">I know it</button></div></div>`,
-exam:()=>hero('Practice test','24 questions. Then send your report to Mom.')+'<div class="w"><div class="quiz" id="z" style="margin-top:24px"></div></div>'};
+report:()=>{const T=S.tests[S.tests.length-1],tot=Object.values(S.t).reduce((a,b)=>a+b,0),col={'Done well':'--ok','Not finished':'--ink'};
+ return hero('My report','This counts real study time only.')+`<div class="w">${PARTS.map(k=>{const x=state(k);return `<div class="row"><div><b>${NAME[k]}</b><br>${mins(S.t[k])}${x.t?', '+x.f+' of '+x.t+' first time':''}</div><b style="color:var(${col[x.v]||'--no'})">${x.v}</b></div>`}).join('')}
+ <div class="row"><div><b>Test</b></div><b>${T?S.tests.map(x=>x.n+' of '+x.tot).join(', '):'Not yet'}</b></div><div class="row"><div>Total study time</div><b>${mins(tot)}</b></div><div class="row"><div>Left the page</div><b>${S.out} times, ${mins(S.away)}</b></div><div class="row"><div>Answers in under 2 seconds</div><b>${S.fast}</b></div>
+ <a class="big go" id="wa" target="_blank" rel="noopener">Send to Mom on WhatsApp</a><button id="cp" style="width:100%">Copy the report</button><div id="rp" style="margin:16px 0 44px"></div></div>`},
+lock:()=>hero('Practice test','Finish these first. Then the test opens.')+`<div class="w">${PARTS.map(k=>`<a class="lk" href="#${k}"><div class="row"><div><b>${NAME[k]}</b></div><b style="color:var(${S[k]?'--ok':'--no'})">${S[k]?'Done':'Not finished'}</b></div></a>`).join('')}<div style="height:44px"></div></div>`,
+exam:()=>hero('Practice test','24 questions. Then see your report.')+'<div class="w"><div class="quiz" id="z" style="margin-top:24px"></div></div>'};
 const story=k=>{const s=ST[k];return hero(s.t,s.g,`<img src="b/${s.h}.jpg" alt="">`)+`<div class="w"><h2>What happens?</h2>${s.s.map((x,i)=>pic(x[0])+`<div class="row"><span class="n">${i+1}</span><div>${esc(x[1])}</div>${spk(x[1])}</div>`).join('')}<h2>Learn these</h2>${s.k.map(x=>`<div class="term"><b>${x[0]}</b> = ${esc(x[1])}<br>${esc(x[2])}</div>`).join('')}<h2>Book answers</h2>${s.b.map(pic).join('')}<h2>Practice</h2><div class="quiz" id="z"></div></div>`};
 
-let lv=0;const go=()=>{const v=V.find(x=>x[0]===location.hash.slice(1))||V[0],k=v[0];if(TTS)speechSynthesis.cancel();
+let lv=0;const go=()=>{const v=V.find(x=>x[0]===location.hash.slice(1))||V[0],k=cur=v[0];if(TTS)speechSynthesis.cancel();
  document.body.style.setProperty('--c',v[2]);document.body.style.setProperty('--a',v[3]);
  $('#nav').innerHTML=V.map(x=>`<a href="#${x[0]}"${x===v?' class="on" aria-current="page"':''}>${x[1]}</a>`).join('');
  const on=$('nav .on');$('#nav').scrollLeft=on.offsetLeft-innerWidth/2+on.offsetWidth/2;
- $('#m').innerHTML=ST[k]?story(k):P[k]();scrollTo(0,0);
- if(ST[k])quiz($('#z'),ST[k].q,{id:k});if(k==='exam')quiz($('#z'),pick(),{id:k,exam:1});
- if(k==='words'){let g=0,i=0,f=0;const D=()=>{const w=W[g*8+i];document.querySelectorAll('[data-g]').forEach(b=>b.className=b.dataset.g==g?'go':'');
+ $('#m').innerHTML=ST[k]?story(k):P[k==='exam'&&!ready()?'lock':k]();scrollTo(0,0);
+ if(ST[k])quiz($('#z'),ST[k].q,{id:k});if(k==='exam'&&ready())quiz($('#z'),pick(),{id:k,exam:1});
+ if(k==='words'){let g=[0,1,2,3].find(i=>!S['words'+i])??0,i=0,f=0;const D=()=>{const w=W[g*8+i];document.querySelectorAll('[data-g]').forEach(b=>b.className=b.dataset.g==g?'go':'');
    $('#wc').innerHTML=`<button class="card" id="cd"><b>${w[0]}</b>${f?`= ${esc(w[1])}<br><br>${esc(w[2])}`:'Tap to see the meaning'}</button><div class="btns"><button id="pv">Back</button>${TTS?`<button data-say="${esc(w[0]+'. '+w[2])}">Listen</button>`:''}<button id="nx" class="go">Next</button></div><p style="text-align:center">${i+1} of 8</p>`;
    $('#cd').onclick=()=>{f^=1;D()};$('#pv').onclick=()=>{i=(i+7)%8;f=0;D()};$('#nx').onclick=()=>{i=(i+1)%8;f=0;D()}};
   const Z=()=>{D();$('#bp').innerHTML=GP[g].map(pic).join('');quiz($('#z'),[...wq(W.slice(g*8,g*8+8)),...XQ[g]],{id:'words'+g})};document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=+b.dataset.g;i=f=0;Z()});Z()}
+ if(k==='report'){const t=text();$('#wa').href='https://wa.me/?text='+encodeURIComponent(t);$('#wa').onclick=()=>skip=1;$('#cp').onclick=async()=>{let c=1;try{await navigator.clipboard.writeText(t)}catch(e){c=0}$('#rp').innerHTML='<p><b>'+(c?'Copied. Paste it in a message.':'Hold the text and copy it.')+'</b></p><div class="rep"></div>';$('.rep').textContent=t}}
  if(k==='write'){const D=()=>{$('#par').innerHTML=para().split(' ').map((x,n)=>(lv&&(lv==1?n%4==3:n%5>1))?`<u role="button" tabindex="0">${esc(x)}</u>`:esc(x)).join(' ');document.querySelectorAll('[data-l]').forEach(b=>b.className=+b.dataset.l===lv?'go':'')};
   lv=0;D();document.querySelectorAll('main input').forEach(e=>e.oninput=()=>{S.w=S.w||{};S.w[e.id.slice(2)]=e.value;save();D()});document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;D()});
   $('#par').onclick=e=>{if(e.target.tagName==='U')e.target.classList.toggle('s')};if(TTS)$('#rd').onclick=()=>say(para());$('#wd').onclick=()=>{S.write=1;save();$('#wd').textContent='Great job!'}}};
 addEventListener('click',e=>{const z=e.target.closest('[data-z]'),b=e.target.closest('[data-say]');if(z){$('#zd img').src='b/'+z.dataset.z+'.jpg';$('#zd').showModal()}if(e.target.closest('#zd button'))$('#zd').close();if(b)say(b.dataset.say)});
-addEventListener('hashchange',go);go();
+$('#alb').onclick=()=>$('#al').close();addEventListener('hashchange',go);go();back();
 }</script></body></html>
