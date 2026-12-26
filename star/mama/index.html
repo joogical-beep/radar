@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة نجم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c2a52;--ln:#d5dfea;--gr:#2f7a1f;--no:#c0341d}*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:#fff;font:500 17px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}h1,h2,p{margin:0}h1{font-size:30px;line-height:1.3}h2{font-size:23px;margin:32px 0 8px}
+.w{max-width:640px;margin:auto;padding:0 16px 48px}.en{font-family:Andika,sans-serif;direction:ltr;unicode-bidi:isolate}
+#s{padding:26px 0;background:#e8edf3}#s .w{padding-bottom:0}#s.in{background:#d9f0d0}#s.idle{background:#ffe9bf}#s.out{background:var(--no);color:#fff}
+button,a.b{font:inherit;color:inherit;min-height:50px;border-radius:14px;border:2px solid var(--ln);background:#fff;padding:8px 16px;cursor:pointer;display:block;width:100%;text-align:center;text-decoration:none;margin-top:12px}button.on{border-color:var(--gr);color:var(--gr)}
+.row{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln)}.row span:last-child{flex:none;text-align:left}
+.pb{height:8px;border-radius:4px;background:#e3eaf2;overflow:hidden;margin-top:4px}.pb i{display:block;height:100%;background:var(--gr)}
+.qa{padding:12px 0;border-bottom:1px solid var(--ln)}.qa .en{display:block;font-size:19px;text-align:left}.qa b.en{color:var(--gr)}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800;font-size:20px}details{border-bottom:1px solid var(--ln)}details p{padding-bottom:12px}
+</style></head><body>
+<div id="s" role="status"><div class="w"><h1 id="h">لحظة…</h1><p id="d"></p></div></div>
+<div class="w"><button id="au">فعّلي تنبيه الصوت</button><div id="r"></div>
+<h2>كيف تفهمينه</h2>
+<details open><summary>وش يعني تحليل القصة؟</summary><p>المعلمة تسأل نفس الأسئلة عن كل قصة: مين؟ وين؟ متى؟ وش سوى؟ ليش؟ كيف يحس؟ إذا عرف نجم أول كلمة في السؤال، عرف نوع الجواب: <span class="en">Who</span> شخص، <span class="en">Where</span> مكان، <span class="en">When</span> وقت، <span class="en">Why</span> سبب.</p></details>
+<details><summary>القصص الأربع باختصار</summary><p><b>نيت الثعبان:</b> صحى 8، وموعده مع أصحابه 10:30. ضيّع وقته في البحيرة ونام، فتأخر وقلق. أصحابه ابتسموا له. نوعها خيال <span class="en">fantasy</span>.</p><p><b>وقت الزراعة:</b> مسرحية <span class="en">play</span>. عائلة تزرع خضار، تكبر بالشمس والماء، ويعطون منها مس وايت.</p><p><b>الحوت عند البحيرة:</b> ما لقى أصحابه، ثم نادوه ولعبوا سوا.</p><p><b>هدية لماما:</b> ماما مريضة، جابوا لها نبتة وابتسمت.</p></details>
+<details><summary>خطة اليوم</summary><p><b>الجلسة 1:</b> مفاتيح الأسئلة ونيت.<br><b>الجلسة 2:</b> الزراعة والقصتين القصيرة.<br><b>الجلسة 3:</b> الأصوات والإملاء والكلمات.<br><b>الجلسة 4:</b> القواعد والكتابة، ثم الاختبار.</p><p>بين كل جلسة والثانية ربع ساعة راحة. قبل النوم خليه يحكي لك قصة نيت على أصابعه الخمسة. والصبح راجعي معه الأسئلة اللي غلط فيها فوق.</p></details>
+<a class="b" href="../?m=1">جرّبي صفحة نجم بدون ما تنحسب</a></div>
+<script src="../data.js"></script>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let key=location.hash.slice(1);try{if(key)localStorage.starKey=key;else key=localStorage.starKey||''}catch(e){}
+let au=false,last='',lock=null,sel='',html='';
+const dur=s=>s<60?Math.round(s)+' ث':s<3600?Math.round(s/60)+' د':(s/3600|0)+' س '+Math.round(s%3600/60)+' د',clk=t=>new Date(t).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+const day=t=>new Date(t).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long'});
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}catch(e){}};
+const wake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('#au').onclick=()=>{au=true;$('#au').className='on';$('#au').textContent='التنبيه شغّال. خلي هذي الصفحة مفتوحة';speak('التنبيه شغّال');wake()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(au)wake();load()}});
+const alarm=()=>{try{navigator.vibrate&&navigator.vibrate([500,200,500,200,500])}catch(e){}if(au){speak('انتبهي. نجم طلع من صفحة المذاكرة');setTimeout(()=>{if(last=='out')speak('نجم طلع من صفحة المذاكرة')},7000)}};
+const nm=id=>id=='exam'?'الاختبار':id=='home'?'الصفحة الرئيسية':(ST.find(s=>s.id==id)||{ar:''}).ar;
+const Q={};for(const s of ST)for(const x of s.s)if(scored(x))Q[qid(s,x)]=[s,x];
+const ask=x=>x.k=='ask'?x.q+(x.say?' ('+x.say+')':''):x.k=='spell'?'Spell: '+x.ar:x.ar;
+const set=(c,h,d)=>{$('#s').className=c;if($('#h').textContent!=h)$('#h').textContent=h;$('#d').textContent=d;document.title=c=='out'?'⚠ نجم طلع!':'متابعة نجم'};
+async function load(){let j;try{const r=await rpc('star_read',{p_key:key});if(!r.ok)throw 0;j=await r.json()}catch(e){set('','ما فيه اتصال','بنحاول مرة ثانية بعد ثواني.');return}
+ if(!j){set('','الرابط ناقص','افتحي رابط المتابعة الكامل مثل ما وصلك.');return}
+ const R=j.rows;if(!R.length){set('','نجم ما بدأ','أول ما يفتح صفحته يطلع لك هنا.');return}
+ const o=R.find(r=>r.dev==sel)||R[0],S=o.state,now=Date.parse(j.now),seen=(now-Date.parse(o.seen_at))/1000,since=(now-Date.parse(o.status_at))/1000,brk=S.brk>now;
+ let st=o.status;if(st!='out'&&seen>50)st='out';if(brk)st='brk';
+ const gone=o.status=='out'?since:seen;
+ if(st=='brk')set('idle','نجم في استراحة','ترجع المتابعة بعد '+dur((S.brk-now)/1000));else if(st=='out')set('out','نجم طلع من الصفحة','من '+dur(gone)+'. كان في: '+nm(S.cur));else if(st=='idle')set('idle','الصفحة مفتوحة بس ما يلمسها','من '+dur(since+90)+'. هو في: '+nm(S.cur));else set('in','نجم يذاكر الآن','في: '+nm(S.cur));
+ if(st=='out'&&last&&last!='out')alarm();last=st;
+ const T=Object.values(S.t||{}).reduce((a,b)=>a+b,0),out=S.out||[],q=S.q||{},ks=Object.keys(q).filter(k=>Q[k]),bad=ks.filter(k=>q[k].w).sort((a,b)=>(q[a].ok||0)-(q[b].ok||0)||q[b].w-q[a].w),g=ks.reduce((a,k)=>a+(q[k].g||0),0),done=ST.filter(s=>(S.done||{})[s.id]).length;
+ const h=`${R.length>1?`<h2>الجهاز</h2>${R.slice(0,4).map((r,i)=>`<button data-d="${r.dev}" class="${r==o?'on':''}">جهاز ${i+1}، آخر دخول ${day(r.seen_at)} ${clk(r.seen_at)}</button>`).join('')}`:''}
+ <h2>وش سوى</h2><div class="row"><span>وقت المذاكرة الفعلي</span><span>${dur(T)}</span></div><div class="row"><span>المحطات</span><span>${done} من ${ST.length}</span></div><div class="row"><span>مرات الخروج</span><span>${out.length}</span></div><div class="row"><span>مجموع الوقت برا</span><span>${dur(out.reduce((a,b)=>a+b[1],0))}</span></div>${g?`<div class="row"><span>إجابات سريعة جدًا (يمكن تخمين)</span><span>${g}</span></div>`:''}
+ <h2>المحطات</h2>${ST.map(s=>{const a=s.s.filter(scored).map(x=>q[qid(s,x)]).filter(Boolean),f=a.filter(z=>z.f).length,dn=(S.done||{})[s.id],p=dn?100:Math.round(((S.pos||{})[s.id]||0)/s.s.length*100);return `<div class="qa"><div style="display:flex;justify-content:space-between;gap:10px"><b>${s.ar}</b><span>${dn?'خلصها':p?p+'%':'ما بدأ'}</span></div><div class="pb"><i style="width:${p}%"></i></div>${a.length?`<small>صح من أول مرة: ${f} من ${a.length}. الوقت: ${dur((S.t||{})[s.id]||0)}</small>`:''}</div>`}).join('')}
+ <h2>الاختبار التجريبي</h2>${(S.tests||[]).length?S.tests.slice().reverse().map(t=>`<div class="row"><span>${day(t.d)} ${clk(t.d)}${t.fast?`، ${t.fast} إجابة سريعة`:''}</span><span class="en"><b>${t.n} / ${t.tot}</b></span></div>`).join(''):'<p>ما اختبر للحين.</p>'}
+ <h2>اسأليه عنها بصوتك</h2>${bad.length?bad.slice(0,15).map(k=>{const x=Q[k][1];return `<div class="qa"><span class="en">${esc(ask(x))}</span><b class="en">${esc(ansOf(x))}</b>${x.k=='ask'?`<span>${x.ar||''} ${esc(x.w||'')}</span>`:''}<br><small>غلط ${q[k].w} ${q[k].ok?'ثم صححها':'وما صححها للحين'}</small></div>`}).join(''):`<p>${ks.length?'ما غلط في شي للحين.':'أي سؤال يغلط فيه يطلع هنا مع جوابه ومعناه.'}</p>`}
+ ${out.length?`<h2>متى طلع</h2>${out.slice(-12).reverse().map(z=>`<div class="row"><span>${day(z[0])} ${clk(z[0])}</span><span>${dur(z[1])}</span></div>`).join('')}`:''}`;
+ if(h!=html){html=h;$('#r').innerHTML=h;$('#r').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sel=b.dataset.d;last='';load()})}}
+load();setInterval(load,4000);
+}</script></body></html>
