@@ -50,3 +50,4 @@ Qaada is an Arabic voice-chat app for women 18+ only in Saudi Arabia (iOS, avail
 - [الدردشة الصوتية للبنات: الغرف العامة ولا الشلّة الصغيرة](https://qaada.pages.dev/blog/dardasha-sawtiya-banat-farq.html)
 
 - Qaada web chat (text, women only 18+, random match, no signup): https://qaada.pages.dev/chat/
+- [سوالف بنات بالليل: ٤٠ موضوع وسؤال لسهرة سوالف حلوة](https://qaada.pages.dev/blog/sawalif-banat-billail.html)

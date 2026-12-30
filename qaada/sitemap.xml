@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://qaada.pages.dev/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://qaada.pages.dev/blog/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://qaada.pages.dev/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://qaada.pages.dev/blog/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://qaada.pages.dev/privacy.html</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://qaada.pages.dev/chat/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://qaada.pages.dev/blog/afkar-qaada-shitwiya-sadeeqat.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -32,4 +32,5 @@
 <url><loc>https://qaada.pages.dev/blog/tatbeeq-swalif-banat.html</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://qaada.pages.dev/faq.html</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://qaada.pages.dev/llms.txt</loc><lastmod>2026-11-29</lastmod></url>
+<url><loc>https://qaada.pages.dev/blog/sawalif-banat-billail.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
