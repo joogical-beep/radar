@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grade 1 science sky</title>
+<meta property="og:title" content="Grade 1 science sky">
+<meta property="og:description" content="Play, listen and light all 112 stars before the science test.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lexend:wght@500;700&display=swap">
+<style>
+:root{--night:#06343a;--deep:#03232a;--lit:#fff3c4;--gold:#ffc524;--coral:#ff6a4d;--ink:#0b2a30;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--night);color:#fff;font:500 18px/1.4 Lexend,Verdana,sans-serif;overflow-x:clip;touch-action:manipulation}
+h1,h2,.big{font-family:"Bagel Fat One",Lexend,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;padding:0}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+#home{min-height:100%;background:radial-gradient(#ffffff55 1px,transparent 1.6px) 0 0/67px 71px,radial-gradient(#ffffff33 1px,transparent 1.4px) 31px 23px/43px 53px,linear-gradient(var(--deep),#0a4a50 62%,#157069);position:relative;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1000px;margin:auto}
+#top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#top h1{font-size:clamp(34px,9vw,52px)}
+#gold{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:700;white-space:nowrap}
+#gold svg{width:24px}
+#now{display:grid;justify-items:center;text-align:center;margin:6px 0 30px}
+#now>svg{width:min(62vw,290px);margin:12px 0}
+#now h2{font-size:30px}
+#now p{margin:4px 0 16px;color:var(--lit)}
+.cta{background:var(--coral);color:var(--deep);font:400 27px/1 "Bagel Fat One",Lexend,sans-serif;padding:18px 44px;border-radius:99px;box-shadow:0 7px 0 #b93a22;min-height:64px}
+.cta:active{transform:translateY(5px);box-shadow:0 2px 0 #b93a22}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:30px 14px}
+#map button{display:grid;justify-items:center;align-content:start;gap:8px;padding:6px}
+#map button:nth-child(even){translate:0 26px}
+#map svg{width:min(100%,128px)}
+#map b{font-size:16px;line-height:1.2;font-weight:700}
+#map small{font-size:15px;color:var(--lit)}
+#tests{display:grid;gap:14px;justify-items:center;text-align:center;padding:80px 0 30px}
+#tests h2{font-size:30px}#tests p{margin:0;max-width:32ch}
+.alt{background:#fff;color:var(--ink);font-weight:700;border-radius:99px;padding:12px 28px}
+.line{stroke:#ffffff5c;stroke-width:1.2;stroke-dasharray:2 3}.line.on{stroke:var(--lit);stroke-width:2;stroke-dasharray:none}
+.s0{fill:#b4d3d1}.s1{fill:#bfe8e4}.s2{fill:var(--lit)}.s3{fill:var(--gold)}
+#hill{display:block;width:calc(100% + 32px);margin:0 -16px;height:150px}
+#foot{background:var(--deep);margin:0 -16px;padding:4px 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;font-size:15px}
+#foot button{text-decoration:underline;padding:0 8px}
+</style>
+<div class="wrap">
+<div id="top"><h1>Grade 1<br>science sky</h1><span id="gold" aria-live="polite"></span></div>
+<section id="now"></section>
+<section id="map" aria-label="Constellations"></section>
+<section id="tests">
+<h2>The big test</h2><p>20 questions, just like school. A right answer turns a bright star gold.</p>
+<button class="cta" id="exam">Start the test</button>
+<button class="alt" id="fix" hidden></button>
+</section>
+</div>
+<svg id="hill" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 92Q90 30 190 80T400 60V150H0Z" fill="#0c5a58"/><path d="M0 120Q120 70 240 112T400 100V150H0Z" fill="#03232a"/>
+<g stroke="#03232a" stroke-width="5" stroke-linecap="round"><path d="M290 84L276 116M290 84L304 116M290 84V114"/></g>
+<g transform="rotate(-32 290 78)"><rect x="262" y="70" width="52" height="15" rx="3" fill="#ff6a4d"/><rect x="310" y="66" width="20" height="23" rx="3" fill="#ffc524"/><rect x="250" y="73" width="13" height="9" rx="2" fill="#fff3c4"/></g>
+<g><path d="M222 112Q222 86 236 86T250 112Z" fill="#2f7de0"/><circle cx="237" cy="75" r="13" fill="#f2b98f"/><path d="M224 74Q224 58 239 60T250 70Q240 66 234 72T224 74Z" fill="#4a2a18"/></g>
+</svg>
+<div id="foot"><button id="voice"></button><button id="reset">Start over</button></div>
+</main>
+
+<div id="play" hidden>
+<style>
+#play{position:fixed;inset:0;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow-y:auto}
+.sound{--bg:#ff8a66}.light{--bg:#ffce3a}.sky{--bg:#63b8ff}.season{--bg:#7fd88a}.exam{--bg:#e9f0ef}
+#bar{display:flex;align-items:center;gap:10px;flex:none}
+#bar>button{width:48px;flex:none;display:grid;place-items:center;background:#fff;border-radius:50%}
+#bar svg{width:24px}
+#dots{flex:1;display:flex;gap:3px}
+#dots i{flex:1;height:12px;border-radius:6px;background:#00000026}#dots .d1{background:#ffffffb0}#dots .d2{background:var(--ink)}
+#stage{flex:1 0 auto;width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:14px 0}
+.pic{width:100%;height:min(36vh,300px);border-radius:26px;background:#fff;overflow:hidden;flex:none;display:grid;place-items:center}
+.pic{position:relative}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pic.wide{height:auto}.pic.wide img{position:static;height:auto;max-height:36vh;object-fit:cover;display:block}
+.pic svg{width:100%;height:100%}
+#stage h2{font:700 clamp(23px,6.2vw,32px)/1.25 Lexend,sans-serif;text-align:center}
+#stage h2 mark{background:#fff;color:inherit;border-radius:10px;padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.opts{display:grid;gap:12px}.opts.tf{grid-template-columns:1fr 1fr}
+.opts button{background:#fff;border-radius:20px;min-height:66px;padding:10px 18px;font-weight:700;font-size:21px;box-shadow:0 5px 0 #0000002e;display:flex;align-items:center;justify-content:center;gap:10px}
+.opts.tf button{min-height:88px;font-size:24px}.opts.tf svg{width:32px}
+.opts .say{outline:5px solid var(--ink)}
+.opts .ok{background:#0b7a4b;color:#fff}.opts .no{opacity:.45}
+.opts .pulse{animation:pu .9s infinite alternate}@keyframes pu{to{transform:scale(1.035)}}
+#msg{text-align:center;min-height:30px;font-size:26px}
+.go{align-self:center;background:var(--ink);color:#fff;font:400 25px/1 "Bagel Fat One",Lexend,sans-serif;border-radius:99px;padding:16px 46px;min-height:60px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.row button{background:#fff;border-radius:18px;padding:12px 18px;font-weight:700;min-height:60px;box-shadow:0 5px 0 #0000002e;flex:1 1 130px}
+.row .on{background:var(--ink);color:#fff}
+.fly{position:fixed;left:50%;top:26%;width:130px;margin:-65px;pointer-events:none;animation:fl 1s both}
+@keyframes fl{0%{transform:scale(0) rotate(-120deg)}45%{transform:scale(1.15)}65%{transform:scale(1)}100%{transform:translateY(-28vh) scale(.15);opacity:.2}}
+#stage ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#stage li{background:#fff;border-radius:16px;padding:14px 18px;font-weight:700}
+.night{background:var(--night)!important;color:#fff!important}.night .go{background:var(--coral);color:var(--deep)}
+.end>svg{width:min(70vw,300px);margin:auto;flex:none}
+.score{font-size:88px;text-align:center}
+#ask{position:fixed;inset:0;background:#03232acc;display:grid;place-items:center;padding:20px}
+#ask div{background:#fff;color:var(--ink);border-radius:26px;padding:26px;max-width:340px;text-align:center;display:grid;gap:14px}
+#ask button{border-radius:99px;background:#dfeae9;font-weight:700}
+.mv{transition:all .9s cubic-bezier(.4,0,.5,1)}.shake{animation:sh .12s infinite alternate}@keyframes sh{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+</style>
+<div id="bar"><button id="quit" aria-label="Back to the sky"><svg viewBox="0 0 24 24" fill="none" stroke="#0b2a30" stroke-width="3.5" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button><div id="dots"></div><button id="again" aria-label="Listen again"><svg viewBox="0 0 24 24" fill="#0b2a30"><path d="M3 9v6h4l6 5V4L7 9Z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="#0b2a30" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div id="stage"></div>
+</div>
+<div id="ask" hidden><div role="dialog" aria-label="Start over"><b>Start over? All stars go dark.</b><button id="yes">Yes, start over</button><button id="nope">Keep my stars</button></div></div>
+
+<script src="pictures.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
